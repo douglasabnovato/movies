@@ -343,8 +343,9 @@ a {
     width: 100%;
   }
 
+  /* Até 768 px o html fica em 50% (1rem = 8px): nenhum texto abaixo de 1.5rem (12px), o mínimo do audit font-size (#113) */
   .filter-text {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     margin-bottom: 12px;
   }
 
@@ -358,7 +359,7 @@ a {
 
   .filter-tag {
     padding: 6px 12px;
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     margin: 0;
   }
 
@@ -375,11 +376,11 @@ a {
   }
 
   .title-movie {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
   }
 
   .title-date {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
   }
 }
 /* --- Barra de Pesquisa Global (Issue #26) --- */
