@@ -354,7 +354,9 @@ a {
     flex-wrap: wrap;
     gap: 8px;
     justify-content: flex-start;
-    min-height: 91px;
+    /* As linhas ficam no topo: a folga da reserva não estica as etiquetas */
+    align-content: flex-start;
+    min-height: 100px;
   }
 
   .filter-tag {
@@ -472,9 +474,29 @@ a {
   }
 }
 
-/* Em celulares estreitos, os gêneros ocupam mais linhas */
-@media (max-width: 480px) {
+/* Em celulares estreitos, os gêneros ocupam mais linhas. Reserva medida com os 19 gêneros da TMDB e as etiquetas a 12 px
+   (#113): cada linha tem 36 px (28 da etiqueta e 8 do gap). Os cortes ficam cerca de 16 px acima da largura em que a linha
+   a mais aparece, para sobrar folga se a fonte do site quebrar um pouco antes que a do teste */
+@media (max-width: 687px) {
   .filter-box {
-    min-height: 157px;
+    min-height: 136px;
+  }
+}
+
+@media (max-width: 559px) {
+  .filter-box {
+    min-height: 172px;
+  }
+}
+
+@media (max-width: 423px) {
+  .filter-box {
+    min-height: 208px;
+  }
+}
+
+@media (max-width: 399px) {
+  .filter-box {
+    min-height: 244px;
   }
 }

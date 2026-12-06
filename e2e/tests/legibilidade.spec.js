@@ -51,3 +51,47 @@ test("o nome acessível de cada card começa pelo título que aparece", async ({
     await expect(card).toHaveAccessibleName(new RegExp(`^${literal}`));
   }
 });
+
+/* A reserva de altura dos gêneros (R19 do #122): com as etiquetas a 12 px, a caixa não pode crescer quando os gêneros chegam,
+   senão a lista de filmes desce (CLS). Usa os 19 gêneros da TMDB em português e segura a resposta para medir antes e depois. */
+const GENEROS_TMDB = ["Ação", "Aventura", "Animação", "Comédia", "Crime", "Documentário", "Drama", "Família", "Fantasia", "História",
+  "Terror", "Música", "Mistério", "Romance", "Ficção científica", "Cinema TV", "Thriller", "Guerra", "Faroeste"];
+
+for (const width of [320, 360, 375, 390, 400, 412, 430, 480, 540, 560, 600, 680, 768]) {
+  test(`em ${width} px a caixa dos gêneros não cresce quando eles chegam`, async ({ page }) => {
+    let soltar;
+    const chegou = new Promise((r) => (soltar = r));
+    await page.route("https://api.themoviedb.org/3/genre/movie/list**", async (route) => {
+      await chegou;
+      await route.fulfill({ json: { genres: GENEROS_TMDB.map((name, i) => ({ id: 100 + i, name })) } });
+    });
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto("/");
+    await expect(page.getByText("Filme Popular")).toBeVisible();
+    const caixa = page.locator(".filter-box");
+    const antes = await caixa.evaluate((el) => el.getBoundingClientRect().height);
+    soltar();
+    await expect(page.getByRole("button", { name: "Faroeste" })).toBeVisible();
+    const depois = await caixa.evaluate((el) => {
+      const topo = el.getBoundingClientRect().top;
+      const fim = Math.max(...[...el.children].map((c) => c.getBoundingClientRect().bottom));
+      return { altura: el.getBoundingClientRect().height, conteudo: fim - topo };
+    });
+    expect(depois.altura).toBe(antes);
+    // As etiquetas não esticam para ocupar a folga: a altura de cada uma é a da própria linha de texto com o padding e a borda
+    const esticadas = await caixa.locator(".filter-tag").evaluateAll((els) =>
+      els
+        .map((e) => {
+          const s = getComputedStyle(e);
+          const linha = s.lineHeight === "normal" ? parseFloat(s.fontSize) * 1.25 : parseFloat(s.lineHeight);
+          const propria = linha + ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"].reduce((t, k) => t + parseFloat(s[k]), 0);
+          return { nome: e.textContent.trim(), altura: e.getBoundingClientRect().height, propria };
+        })
+        .filter((m) => m.altura > m.propria + 4)
+        .map((m) => `${m.nome}: ${m.altura} px, a própria ${m.propria} px`)
+    );
+    expect(esticadas).toEqual([]);
+    // A folga fica em até 1 linha (36 px): a reserva não vira um buraco grande
+    expect(antes - depois.conteudo).toBeLessThanOrEqual(36);
+  });
+}
