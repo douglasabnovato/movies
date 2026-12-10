@@ -16,7 +16,7 @@
 ## 📌 Sumário
 - [Sobre o Projeto](#-sobre-o-projeto)
 - [Como executar](#-como-executar)
-- [Estado e próximos passos (ciclo de 16/11/2026)](#estado-e-próximos-passos-ciclo-de-16112026)
+- [Estado e próximos passos (ciclo de 18/11/2026)](#estado-e-próximos-passos-ciclo-de-18112026)
 - [Estado do MVP & Documentação](#-estado-do-mvp--documentação)
 - [Próximos passos que dependem do responsável](#-próximos-passos-que-dependem-do-responsável)
 - [Estrutura de Branches & Git Workflow](#-estrutura-de-branches--git-workflow)
@@ -64,14 +64,14 @@ Sem a chave, a aplicação abre e mostra uma mensagem explicando como configurá
 
 **Demonstração:** https://douglasabnovato.github.io/movies/
 
-- GitHub Pages servindo a branch `gh-pages`, gerada pelo workflow `.github/workflows/ci.yml` a cada push na `main` (testes → build → publicação). Em 18/11/2026, o site servia o build de 16/11/2026 (`main.f917feb2.js`, deploy do PR #109).
+- GitHub Pages servindo a branch `gh-pages`, gerada pelo workflow `.github/workflows/ci.yml` a cada push na `main` (testes → build → publicação). Em 09/12/2026, o site servia o build de 07/12/2026 (`main.e38bae20.js`, deploy do run 47833238614, PR #124).
 - A chave da TMDB entra no build pelo segredo `REACT_APP_TMDB_KEY` do repositório; nunca pelo código.
 - `HashRouter` mantém as rotas funcionando no Pages (endereços como `/#/movie/123`).
 - Passo a passo completo: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Estado e próximos passos (ciclo de 18/11/2026)
 
-Nível: Vitrine (N2). **11 de 12** critérios do MVP atendidos; **Finalizado: sim**. Falta só a conta do GoatCounter (critério 5, #58), que depende do responsável. O critério 7 passou a "Atende" em 18/11/2026: LCP móvel no site publicado com mediana de 2,49 s (3 execuções; 2,35 s em 5), com o pôster do esqueleto como LCP (#102). O critério 9 segue "Atende": os 23 alertas do Dependabot abertos têm risco aceito, 2 do `react-router` na [ADR-008](docs/adr/ADR-008-react-router-6-risco-aceito.md) e 21, só de desenvolvimento e presos ao Create React App, na [ADR-009](docs/adr/ADR-009-alertas-de-desenvolvimento-aceitos.md). Site publicado respondendo com HTTP 200: https://douglasabnovato.github.io/movies/
+Nível: Vitrine (N2). **10 de 12** critérios do MVP atendidos; **Finalizado: não** (09/12/2026). O critério 9 tem 7 alertas novos do Dependabot sem decisão (#117), 2 deles de runtime no `react-router`, e a conta do GoatCounter (critério 5, #58) depende do responsável. O critério 7 passou a "Atende" em 18/11/2026: LCP móvel no site publicado com mediana de 2,49 s (3 execuções; 2,35 s em 5), com o pôster do esqueleto como LCP (#102). Em 18/11/2026, os 23 alertas abertos tinham risco aceito, 2 do `react-router` na [ADR-008](docs/adr/ADR-008-react-router-6-risco-aceito.md) e 21, só de desenvolvimento e presos ao Create React App, na [ADR-009](docs/adr/ADR-009-alertas-de-desenvolvimento-aceitos.md). Site publicado respondendo com HTTP 200: https://douglasabnovato.github.io/movies/
 
 **O que foi feito no ciclo de 18/11/2026**
 - LCP medido no ar com o build de 16/11/2026: 2,49, 2,34, 2,53, 2,35 e 2,32 s (#102), mesmo com o retrato da Home vencido.
@@ -105,9 +105,10 @@ Nível: Vitrine (N2). **11 de 12** critérios do MVP atendidos; **Finalizado: si
 **Ciclo de 03/11/2026:** retrato da Home no build, com `preload` e prioridade alta (PR #81); CI nos PRs para `developer/**`; integração com CI e deploy verdes (PR #82).
 
 **O que queremos fazer**
-- [#102](https://github.com/douglasabnovato/movies/issues/102) LCP no ar registrado no `docs/MVP.md` (fecha no merge na `main`); [#57](https://github.com/douglasabnovato/movies/issues/57) fica com o responsável, para o celular real.
-- [#101](https://github.com/douglasabnovato/movies/issues/101) Node alinhado ao CI (fecha no merge na `main`).
-- [#89](https://github.com/douglasabnovato/movies/issues/89) Pôster do retrato vencido, conferido no ar em 18/11/2026 (fecha no merge na `main`).
+- [#117](https://github.com/douglasabnovato/movies/issues/117) Triar os alertas do Dependabot; em 09/12/2026, 7 novos sem decisão (2 de runtime no `react-router`): corrigir ou registrar numa ADR (responsável).
+- [#102](https://github.com/douglasabnovato/movies/issues/102) LCP no ar registrado no `docs/MVP.md` (fechada em 19/11/2026); [#57](https://github.com/douglasabnovato/movies/issues/57) fica com o responsável, para o celular real.
+- [#101](https://github.com/douglasabnovato/movies/issues/101) Node alinhado ao CI (fechada em 19/11/2026).
+- [#89](https://github.com/douglasabnovato/movies/issues/89) Pôster do retrato vencido, conferido no ar em 18/11/2026 (segue aberta em 09/12/2026, já com o código na `main`).
 - [#58](https://github.com/douglasabnovato/movies/issues/58) Criar a conta do GoatCounter com o código `douglasabnovato` (responsável; o código já está pronto).
 - [#59](https://github.com/douglasabnovato/movies/issues/59) Validar com pessoas de fora (responsável).
 - [#83](https://github.com/douglasabnovato/movies/issues/83) Renovar o retrato da Home todos os dias (responsável).
