@@ -6,6 +6,10 @@
   <b>Aplicação Web para exploração e consulta do catálogo de filmes da API The Movie Database (TMDB).</b>
 </p>
 
+<p align="center">
+  <b>No ar:</b> <a href="https://douglasabnovato.github.io/movies/#/">douglasabnovato.github.io/movies</a>. Veja os filmes populares, busque um título e abra o detalhe com elenco e trailer.
+</p>
+
 <p align="center" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
   <img alt="TMDB Preview Desktop 1" src="./.github/api-tmdb-1.jpg" width="400px">
   <img alt="TMDB Preview Desktop 3" src="./.github/api-tmdb-3.jpg" width="400px">
