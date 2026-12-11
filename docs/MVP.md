@@ -6,7 +6,7 @@
 
 **Resumo:** 10 de 12 aplicáveis atendidos (revisão de 09/12/2026)
 
-**Finalizado:** não — o critério 9 tem 7 alertas novos do Dependabot sem decisão (09/12/2026, #117); o critério 5 segue com o responsável (conta do GoatCounter, #58, com `depende-do-responsavel`)
+**Finalizado:** não — o critério 9 tem 8 alertas do Dependabot sem decisão (os 7 de 09/12/2026, na #117, e o #90, na #126; contagem de 11/12/2026, 02h44: 29 abertos); o critério 5 segue com o responsável (conta do GoatCounter, #58, com `depende-do-responsavel`)
 
 Revisão de 18/11/2026, 20:30 (regra das issues). O critério 7 passou a "Atende": o site serve o build de 16/11/2026 (`"geradoEm":"2026-11-16T18:13:30.266Z"`, `main.f917feb2.js`, run 43926283234 do PR #109), e o Lighthouse móvel no ar deu mediana de 2,49 s nas 3 primeiras execuções válidas (2,35 s nas 5), com o pôster do esqueleto como LCP (#102). Falta só o critério 5, que depende do responsável (#58). Pela definição de pronto do portfólio (critério que só depende do responsável, com issue aberta), isso dá **Finalizado: sim**. Em 09/12/2026, o critério 9 voltou a "Parcial": 28 alertas abertos na contagem das 20h: 19 na ADR-009 (o #28 e o #55 da lista foram retirados pelo GitHub), 2 na ADR-008 e 7 alertas novos sem decisão (#77, #78, #79, #80, #82, #83 e #85): 2 de runtime no `react-router` (#79 alto, GHSA-x8j4-g9rr-8j87; #78 médio, GHSA-7m2v-44vx-v55w), fora das 2 GHSA da ADR-008, e 5 de desenvolvimento, 1 deles crítico (#85, `websocket-driver`). Em 18/11/2026 eram 23 abertos, todos decididos; os 38 do PR #108 fecharam com o merge na `main`.
 
@@ -132,6 +132,7 @@ Medir o gargalo antes de corrigir: a fase de cada métrica mostra o limite do ga
 
 ## Histórico
 
+- 11/12/2026: o **Finalizado** passa a dizer 8 alertas sem decisão, como o critério 9 (o #90 entrou depois da contagem de 09/12, na #126); sem mudar critérios. `gh api "repos/douglasabnovato/movies/dependabot/alerts?state=open&per_page=100"`, 11/12/2026, 02h44: 29 abertos, os mesmos do critério 9.
 - 09/12/2026: critério 9 de "Atende" para "Parcial" (7 alertas novos sem decisão, 2 de runtime no `react-router` e 1 crítico de desenvolvimento; #117); **Finalizado: não** (10 de 12). Critério 11 com o [run 47833238614](https://github.com/douglasabnovato/movies/actions/runs/47833238614) (e2e 29).
 - 20/11/2026: bloco Produto padronizado, sem mudar critérios.
 
