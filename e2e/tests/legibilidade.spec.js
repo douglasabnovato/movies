@@ -1,6 +1,7 @@
 /* Textos legíveis no celular (#113): nenhum texto visível abaixo de 12 px (o mínimo do audit font-size do Lighthouse),
    e o nome acessível de cada card começa pelo texto que aparece (WCAG 2.5.3, Label in Name) */
 const { test, expect } = require("@playwright/test");
+const { AxeBuilder } = require("@axe-core/playwright");
 const { mockTmdb } = require("./tmdb");
 
 const MINIMO = 12;
@@ -38,6 +39,40 @@ for (const width of [320, 375, 768]) {
   });
 }
 
+/* Leitura confortável e alvos da casa no celular (#123): título do card com 16 px, apoio com 14 px ou mais e controles com 44 px */
+for (const width of [320, 375, 768]) {
+  test(`em ${width} px o texto é confortável e os controles têm 44 px de altura`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto("/");
+    await expect(page.getByText("Filme Popular")).toBeVisible();
+    const fontes = (seletor) => page.locator(seletor).evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+    const menor = async (seletor) => {
+      const tamanhos = await fontes(seletor);
+      expect(tamanhos.length, seletor).toBeGreaterThan(0);
+      return Math.min(...tamanhos);
+    };
+    expect(await menor(".title-movie")).toBe(16);
+    for (const apoio of [".title-date", ".filter-text", ".filter-tag", ".footer-description", ".footer-credits"]) {
+      expect(await menor(apoio), apoio).toBeGreaterThanOrEqual(14);
+    }
+    const alturas = await page.locator(".filter-tag, .page-btn").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+    expect(alturas.length).toBeGreaterThan(2);
+    expect(Math.min(...alturas)).toBeGreaterThanOrEqual(44);
+  });
+}
+
+for (const width of [320, 375, 768, 1280]) {
+  test(`em ${width} px a página inicial não rola para o lado e não tem violações do axe`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto("/");
+    await expect(page.getByText("Filme Popular")).toBeVisible();
+    const [conteudo, tela] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(conteudo).toBe(tela);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+}
+
 test("o nome acessível de cada card começa pelo título que aparece", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
@@ -52,12 +87,12 @@ test("o nome acessível de cada card começa pelo título que aparece", async ({
   }
 });
 
-/* A reserva de altura dos gêneros (R19 do #122): com as etiquetas a 12 px, a caixa não pode crescer quando os gêneros chegam,
+/* A reserva de altura dos gêneros (R19 do #122 e #123): a caixa não pode crescer quando os gêneros chegam,
    senão a lista de filmes desce (CLS). Usa os 19 gêneros da TMDB em português e segura a resposta para medir antes e depois. */
 const GENEROS_TMDB = ["Ação", "Aventura", "Animação", "Comédia", "Crime", "Documentário", "Drama", "Família", "Fantasia", "História",
   "Terror", "Música", "Mistério", "Romance", "Ficção científica", "Cinema TV", "Thriller", "Guerra", "Faroeste"];
 
-for (const width of [320, 360, 375, 390, 400, 412, 430, 480, 540, 560, 600, 680, 768]) {
+for (const width of [320, 360, 375, 390, 400, 412, 430, 480, 540, 560, 600, 680, 768, 800, 1024, 1198, 1280, 1440, 1920]) {
   test(`em ${width} px a caixa dos gêneros não cresce quando eles chegam`, async ({ page }) => {
     let soltar;
     const chegou = new Promise((r) => (soltar = r));
@@ -78,20 +113,21 @@ for (const width of [320, 360, 375, 390, 400, 412, 430, 480, 540, 560, 600, 680,
       return { altura: el.getBoundingClientRect().height, conteudo: fim - topo };
     });
     expect(depois.altura).toBe(antes);
-    // As etiquetas não esticam para ocupar a folga: a altura de cada uma é a da própria linha de texto com o padding e a borda
-    const esticadas = await caixa.locator(".filter-tag").evaluateAll((els) =>
+    // No celular as etiquetas não esticam para ocupar a folga: a altura é a do texto com o padding e a borda, ou o mínimo de 44 px.
+    // Acima de 768 px a caixa é uma grade de linhas fixas, e a etiqueta ocupa a linha
+    const esticadas = width > 768 ? [] : await caixa.locator(".filter-tag").evaluateAll((els) =>
       els
         .map((e) => {
           const s = getComputedStyle(e);
           const linha = s.lineHeight === "normal" ? parseFloat(s.fontSize) * 1.25 : parseFloat(s.lineHeight);
           const propria = linha + ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"].reduce((t, k) => t + parseFloat(s[k]), 0);
-          return { nome: e.textContent.trim(), altura: e.getBoundingClientRect().height, propria };
+          return { nome: e.textContent.trim(), altura: e.getBoundingClientRect().height, propria: Math.max(propria, parseFloat(s.minHeight) || 0) };
         })
         .filter((m) => m.altura > m.propria + 4)
         .map((m) => `${m.nome}: ${m.altura} px, a própria ${m.propria} px`)
     );
     expect(esticadas).toEqual([]);
-    // A folga fica em até 1 linha (36 px): a reserva não vira um buraco grande
-    expect(antes - depois.conteudo).toBeLessThanOrEqual(36);
+    // A folga fica em até 1 linha (52 px): a reserva não vira um buraco grande
+    expect(antes - depois.conteudo).toBeLessThanOrEqual(52);
   });
 }
