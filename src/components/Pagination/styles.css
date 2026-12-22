@@ -52,9 +52,16 @@
 }
 
 @media (max-width: 768px) {
-  /* Até 768 px o html fica em 50% (1rem = 8px): nenhum texto abaixo de 1.5rem (12px), o mínimo do audit font-size (#113) */
+  /* Alvo de toque de 44 px de altura (#123). São até 9 botões: em telas estreitas eles perdem largura, não altura */
+  .pagination-container {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
   .page-btn {
-    font-size: 1.5rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
   }
 }
 
