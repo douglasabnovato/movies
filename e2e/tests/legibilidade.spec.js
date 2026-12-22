@@ -160,9 +160,11 @@ test("em 320 px o texto de exemplo da busca cabe inteiro no campo", async ({ pag
     const estilo = getComputedStyle(campo);
     const regua = document.createElement("canvas").getContext("2d");
     regua.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`;
+    /* Pela caixa do campo: no Chrome, o clientWidth de um input já vem sem o padding */
+    const lados = ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"].reduce((soma, lado) => soma + parseFloat(estilo[lado]), 0);
     return {
       texto: regua.measureText(campo.placeholder).width,
-      espaco: campo.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight),
+      espaco: campo.getBoundingClientRect().width - lados,
     };
   });
   expect(texto).toBeGreaterThan(0);
