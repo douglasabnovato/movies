@@ -150,3 +150,21 @@ for (const width of [375, 1280]) {
     expect(cards[0].y).toBeCloseTo(cards[1].y, 0);
   });
 }
+
+test("em 320 px o texto de exemplo da busca cabe inteiro no campo", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 812 });
+  await page.goto("/");
+  const busca = page.getByRole("searchbox", { name: "Buscar filme pelo nome" });
+  await expect(busca).toBeEnabled();
+  const { texto, espaco } = await busca.evaluate((campo) => {
+    const estilo = getComputedStyle(campo);
+    const regua = document.createElement("canvas").getContext("2d");
+    regua.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`;
+    return {
+      texto: regua.measureText(campo.placeholder).width,
+      espaco: campo.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight),
+    };
+  });
+  expect(texto).toBeGreaterThan(0);
+  expect(texto).toBeLessThanOrEqual(espaco);
+});
