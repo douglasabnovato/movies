@@ -131,3 +131,22 @@ for (const width of [320, 360, 375, 390, 400, 412, 430, 480, 540, 560, 600, 680,
     expect(antes - depois.conteudo).toBeLessThanOrEqual(52);
   });
 }
+
+/* Um título de várias linhas não desce os vizinhos: os cards da mesma linha começam na mesma altura */
+for (const width of [375, 1280]) {
+  test(`em ${width} px os cards da mesma linha começam na mesma altura`, async ({ page }) => {
+    const filme = (id, title) => ({ id, title, original_title: title, poster_path: null, release_date: "2020-01-02" });
+    const longo = "Um título bem comprido para ocupar várias linhas dentro do card da página inicial";
+    await page.route("https://api.themoviedb.org/3/movie/popular**", (route) =>
+      route.fulfill({ json: { results: [filme(1, "Filme curto"), filme(2, longo)], total_pages: 1, page: 1 } }),
+    );
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto("/");
+    await expect(page.locator(".film", { hasText: longo })).toBeVisible();
+    const cards = await page.locator(".film").evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).map(({ x, y, height }) => ({ x, y, height })));
+    expect(cards).toHaveLength(2);
+    expect(cards[1].x, "os 2 cards ficam lado a lado").toBeGreaterThan(cards[0].x);
+    expect(cards[1].height, "o título longo deixa o card mais alto").toBeGreaterThan(cards[0].height);
+    expect(cards[0].y).toBeCloseTo(cards[1].y, 0);
+  });
+}
