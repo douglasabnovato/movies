@@ -79,6 +79,14 @@ As metas são um ponto de partida escolhido por julgamento, sem dados anteriores
 
 **Ferramenta:** GoatCounter, sem cookie, com o código `douglasabnovato` (decisão D5 de 10/11/2026). O código está na `main` e no site desde 16/11/2026. Ainda não há dado: a conta não existe (#58).
 
+### North Star
+
+**Métrica proposta (#118, 22/12/2026):** fichas de filme abertas por semana no site publicado. É o evento `abriu-filme` do GoatCounter, que `src/utils/medicao.js` registra quando a rota é `/movie/:id`.
+
+**Por que esta:** abrir a ficha é o fim da tarefa principal, achar um filme para ver hoje. Uma visita só diz que alguém abriu a página. A North Star usa o mesmo evento da métrica acima, mas conta o volume por semana; a chegada ao detalhe (fichas ÷ visitas à Home) continua como a régua da hipótese. Limites: quem entra direto por um link de ficha também conta, e um bloqueador de anúncios pode impedir a contagem.
+
+**Valor de hoje:** ainda não há número. A conta do GoatCounter não existe (#58). Quando existir, o responsável lê o painel, e o número entra aqui com a data e a fonte.
+
 ## 6. Cobertura dos testes
 
 Medida em 31/10/2026, com a `main` e os PRs #47 a #54 reunidos: 55 testes, com 93,9% de instruções e 94,14% de linhas.
@@ -132,6 +140,7 @@ Medir o gargalo antes de corrigir: a fase de cada métrica mostra o limite do ga
 
 ## Histórico
 
+- 22/12/2026: seção North Star com a métrica proposta (#118). Sem mudar critérios.
 - 12/12/2026: o **Finalizado** passa a 10 alertas sem decisão: entraram o #95 (`webpack-dev-middleware`, 01:27Z, 22h27 de 11/12 em Brasília) e o #96 (`cross-spawn`, 05:46Z, 02h46 de 12/12), altos e de desenvolvimento; 31 abertos no `gh api`. O critério 9 passa a citar a mesma contagem. Sem mudar critérios (o 9 já era Parcial).
 - 11/12/2026: o **Finalizado** cita a #126, que lista os 8 alertas sem decisão um por um; a #117 fica como a triagem geral (nota da R19 do #129). Sem mudar critérios.
 - 11/12/2026: o **Finalizado** passa a dizer 8 alertas sem decisão, como o critério 9 (o #90 entrou depois da contagem de 09/12, na #126); sem mudar critérios. `gh api "repos/douglasabnovato/movies/dependabot/alerts?state=open&per_page=100"`, 11/12/2026, 02h44: 29 abertos, os mesmos do critério 9.
