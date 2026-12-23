@@ -166,7 +166,7 @@ a {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   justify-content: center;
-  align-items: center;
+  align-items: start;
   gap: 0.05rem;
   width: 100vw;
   padding-block: 29px;

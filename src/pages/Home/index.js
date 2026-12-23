@@ -221,7 +221,7 @@ function Home() {
             id="search-input"
             type="search"
             className="search-input"
-            placeholder="Pesquise por um filme pelo nome..."
+            placeholder="Buscar filme pelo nome"
             value={searchQuery}
             onChange={handleSearchChange}
           />
