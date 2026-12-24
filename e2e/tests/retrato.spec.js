@@ -57,3 +57,23 @@ test("com retrato vencido e a API fora, o esqueleto volta ao bloco cinza", async
   await expect.poll(() => page.evaluate(() => window.__blocoCinza)).toBe(true);
   await expect(page.locator("#app-shell")).toHaveCount(0);
 });
+
+test("com retrato válido, o esqueleto mantém o pôster gravado e a lista não vem da API", async ({ page }) => {
+  const popular = { page: 1, total_pages: 3, results: [filme(20, "Filme Novo", "/novo.jpg")] };
+  const chamadas = [];
+  page.on("request", (pedido) => {
+    if (new URL(pedido.url()).pathname === "/3/movie/popular") chamadas.push(pedido.url());
+  });
+  await prepararRetrato(page, { idadeMs: 47 * HORA, popular });
+  await page.goto("/");
+  await expect(page.getByText("Filme do Retrato")).toBeVisible();
+  /* O React já montou a lista: o esqueleto saiu, e nenhum outro pôster passou por ele. */
+  await expect(page.locator("#app-shell")).toHaveCount(0);
+  const posteres = await page.evaluate(() => window.__posteres);
+  expect(posteres).toHaveLength(1);
+  expect(posteres[0]).toMatch(/\/velho\.jpg$/);
+  expect(await page.evaluate(() => window.__velhoVisivel)).toBe(true);
+  expect(await page.evaluate(() => window.__blocoCinza)).toBe(false);
+  await expect(page.getByText("Filme Novo")).toHaveCount(0);
+  expect(chamadas).toEqual([]);
+});
