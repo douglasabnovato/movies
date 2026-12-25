@@ -11,8 +11,7 @@
 </p>
 
 <p align="center" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-  <img alt="TMDB Preview Desktop 1" src="./.github/api-tmdb-1.jpg" width="400px">
-  <img alt="TMDB Preview Desktop 3" src="./.github/api-tmdb-3.jpg" width="400px">
+  <img alt="Página inicial do Movies, com a busca por nome e os filtros por gênero" src="./.github/tela-2026-12-25.png" width="700">
 </p>
 
 ---
@@ -75,7 +74,7 @@ Sem a chave, a aplicação abre e mostra uma mensagem explicando como configurá
 
 ## Estado e próximos passos (ciclo de 18/11/2026)
 
-Nível: Vitrine (N2). **10 de 12** critérios do MVP atendidos; **Finalizado: não** (09/12/2026). O critério 9 tem 10 alertas do Dependabot sem decisão em 12/12/2026 (os 8 da #126, de 02 a 09/12/2026, 7 no corpo da issue e o #90 num comentário, e o #95 `webpack-dev-middleware` e o #96 `cross-spawn`, ambos altos e de desenvolvimento, criados em 12/12/2026 UTC, o #95 às 22h27 de 11/12 em Brasília; triagem geral na #117), 2 deles de runtime no `react-router`, e a conta do GoatCounter (critério 5, #58) depende do responsável. O critério 7 passou a "Atende" em 18/11/2026: LCP móvel no site publicado com mediana de 2,49 s (3 execuções; 2,35 s em 5), com o pôster do esqueleto como LCP (#102). Em 18/11/2026, os 23 alertas abertos tinham risco aceito, 2 do `react-router` na [ADR-008](docs/adr/ADR-008-react-router-6-risco-aceito.md) e 21, só de desenvolvimento e presos ao Create React App, na [ADR-009](docs/adr/ADR-009-alertas-de-desenvolvimento-aceitos.md). Site publicado respondendo com HTTP 200: https://douglasabnovato.github.io/movies/
+Nível: Vitrine (N2). **10 de 12** critérios do MVP atendidos; **Finalizado: não** (09/12/2026). O critério 9 tem 12 alertas do Dependabot sem decisão em 25/12/2026, de 33 abertos: entraram o #98 (`css-what`), o #101 e o #102 (`domutils`), de desenvolvimento, e o GitHub retirou o #82. Em 12/12/2026 eram 10 (os 8 da #126, de 02 a 09/12/2026, 7 no corpo da issue e o #90 num comentário, e o #95 `webpack-dev-middleware` e o #96 `cross-spawn`, ambos altos e de desenvolvimento, criados em 12/12/2026 UTC, o #95 às 22h27 de 11/12 em Brasília; triagem geral na #117), 2 deles de runtime no `react-router`, e a conta do GoatCounter (critério 5, #58) depende do responsável. O critério 7 passou a "Atende" em 18/11/2026: LCP móvel no site publicado com mediana de 2,49 s (3 execuções; 2,35 s em 5), com o pôster do esqueleto como LCP (#102). Em 18/11/2026, os 23 alertas abertos tinham risco aceito, 2 do `react-router` na [ADR-008](docs/adr/ADR-008-react-router-6-risco-aceito.md) e 21, só de desenvolvimento e presos ao Create React App, na [ADR-009](docs/adr/ADR-009-alertas-de-desenvolvimento-aceitos.md). Site publicado respondendo com HTTP 200: https://douglasabnovato.github.io/movies/
 
 **O que foi feito no ciclo de 18/11/2026**
 - LCP medido no ar com o build de 16/11/2026: 2,49, 2,34, 2,53, 2,35 e 2,32 s (#102), mesmo com o retrato da Home vencido.
@@ -256,13 +255,10 @@ Acompanhamento dos ciclos de desenvolvimento dedicados à construção do MVP:
 
 ## 🎨 Layout da Aplicação
 
-### Visualização Desktop
+### Computador e celular
 <p align="center" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
-  <img alt="Desktop 1" src="./.github/api-tmdb-1.jpg" width="380px">
-  <img alt="Desktop 2" src="./.github/api-tmdb-2.jpg" width="380px">
-  <img alt="Desktop 3" src="./.github/api-tmdb-3.jpg" width="380px">
-  <img alt="Desktop 4" src="./.github/api-tmdb-4.jpg" width="380px">
-  <img alt="Desktop 5" src="./.github/api-tmdb-5.jpg" width="380px">
+  <img alt="Movies no computador, com a busca e os filtros por gênero" src="./.github/tela-2026-12-25.png" width="500">
+  <img alt="Movies no celular, com a busca e os filtros por gênero" src="./.github/tela-celular-2026-12-25.png" width="220">
 </p>
 
 ---
