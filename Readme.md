@@ -171,9 +171,11 @@ Para manter o versionamento organizado e seguro, adotamos o seguinte fluxo de tr
 
 ## 🎨 Layout da Aplicação
 
-### Computador e celular
+### Celular
+
+A tela no computador está no começo deste README.
+
 <p align="center" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
-  <img alt="Movies no computador, com a busca e os filtros por gênero" src="./.github/tela-2026-12-25.png" width="500">
   <img alt="Movies no celular, com a busca e os filtros por gênero" src="./.github/tela-celular-2026-12-25.png" width="220">
 </p>
 
