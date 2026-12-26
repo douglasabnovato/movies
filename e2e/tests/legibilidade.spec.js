@@ -132,6 +132,38 @@ for (const width of [320, 360, 375, 390, 400, 412, 430, 480, 540, 560, 600, 680,
   });
 }
 
+/* Os filmes aparecem sem rolar: antes a lista começava em 727 px a 1280 x 800 */
+for (const [width, height] of [[1280, 800], [375, 812]]) {
+  test(`em ${width} x ${height} a primeira fileira de pôsteres cabe na tela, com os 19 gêneros`, async ({ page }) => {
+    await page.route("https://api.themoviedb.org/3/genre/movie/list**", (route) =>
+      route.fulfill({ json: { genres: GENEROS_TMDB.map((name, i) => ({ id: 100 + i, name })) } }),
+    );
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await expect(page.getByText("Filme Popular")).toBeVisible();
+    await expect(page.locator(".filter-tag")).toHaveCount(19);
+    const fim = await page.locator(".film").first().evaluate((el) => el.getBoundingClientRect().bottom);
+    expect(fim).toBeLessThanOrEqual(height);
+    /* Nenhum gênero se perde: o último é alcançado pelo teclado e pelo toque */
+    const ultimo = page.getByRole("button", { name: "Faroeste" });
+    await ultimo.focus();
+    await expect(ultimo).toBeInViewport({ ratio: 1 });
+    await ultimo.click();
+    await expect(page).toHaveURL(/genres=118/);
+    await page.reload();
+    await expect(ultimo).toHaveAttribute("aria-pressed", "true");
+    await expect(ultimo).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test("os links do rodapé têm pelo menos 24 px de altura", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("Filme Popular")).toBeVisible();
+  const alturas = await page.locator("footer a").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+  expect(alturas).toHaveLength(2);
+  expect(Math.min(...alturas)).toBeGreaterThanOrEqual(24);
+});
+
 /* Um título de várias linhas não desce os vizinhos: os cards da mesma linha começam na mesma altura */
 for (const width of [375, 1280]) {
   test(`em ${width} px os cards da mesma linha começam na mesma altura`, async ({ page }) => {

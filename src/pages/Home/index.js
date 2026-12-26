@@ -68,6 +68,7 @@ function Home() {
   }).toString();
   const [searchQuery, setSearchQuery] = useState(debouncedQuery);
   const lastWrittenSearch = useRef(debouncedQuery);
+  const genreBox = useRef(null);
 
   const genresRequest = useFetch((options) => tmdbService.getGenres(options), []);
   const moviesRequest = useFetch(
@@ -110,6 +111,16 @@ function Home() {
   }, [searchQuery, debouncedQuery]);
 
   const genres = genresRequest.data?.genres || [];
+
+  /* No celular os gêneros ficam em uma faixa que rola: ao abrir um endereço já filtrado, mostra o gênero escolhido. */
+  useEffect(() => {
+    const box = genreBox.current;
+    const selected = box?.querySelector('[aria-pressed="true"]');
+    if (!selected) return;
+    const start = selected.offsetLeft - box.offsetLeft;
+    if (start + selected.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = start - 16;
+  }, [genres.length]);
+
   const movies = moviesRequest.data?.results || [];
   const totalPages = Math.min(moviesRequest.data?.total_pages || 1, MAX_PAGES);
 
@@ -238,7 +249,7 @@ function Home() {
                 </button>
               </p>
             )}
-            <div className="filter-box" role="group" aria-label="Gêneros">
+            <div className="filter-box" ref={genreBox} role="group" aria-label="Gêneros">
               {genres.map((genre) => {
                 const isSelected = selectedGenres.includes(genre.id);
                 return (

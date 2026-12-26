@@ -29,9 +29,10 @@
   margin-top: 4px;
 }
 
+/* Área de toque maior que o logo de 10 px */
 .footer-tmdb-logo {
   display: inline-block;
-  margin-top: 8px;
+  padding: 12px 0;
 }
 
 .footer-credits {
@@ -40,6 +41,8 @@
 }
 
 .footer-link {
+  display: inline-block;
+  padding: 8px 0;
   color: #14ff00;
   text-decoration: none;
   font-weight: 600;
