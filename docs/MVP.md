@@ -15,7 +15,7 @@ Revisão de 18/11/2026, 20:30 (regra das issues). O critério 7 passou a "Atende
 - **Problema:** escolher um filme para ver hoje exige descobrir, filtrar e abrir a ficha sem ajuda.
 - **Público:** quem quer escolher um filme para ver hoje.
 - **Hipótese:** acreditamos que quem chega ao site quer descobrir um filme, e que buscar ou filtrar por gênero basta para encontrar um que valha abrir. Saberemos quando, com no mínimo 100 visitas à Home, os eventos `abriu-filme` somarem ao menos 50% dessas visitas.
-- **Métrica:** chegada ao detalhe (eventos `abriu-filme` ÷ visitas à Home), medido por GoatCounter (falta a conta, #58) — meta: 50% ou mais, com no mínimo 100 visitas à Home. Em sessão observada com 5 pessoas (#59), a meta é ao menos 4 concluírem em até 2 minutos. Metas escolhidas por julgamento, a rever depois da primeira medição (seção 5).
+- **Métrica:** chegada ao detalhe (eventos `abriu-filme` ÷ visitas à Home), medido por GoatCounter (a conta responde desde 25/12; falta conferir visitas no painel, #58) — meta: 50% ou mais, com no mínimo 100 visitas à Home. Em sessão observada com 5 pessoas (#59), a meta é ao menos 4 concluírem em até 2 minutos. Metas escolhidas por julgamento, a rever depois da primeira medição (seção 5).
 
 ## 1. Critérios
 
@@ -25,7 +25,7 @@ Revisão de 18/11/2026, 20:30 (regra das issues). O critério 7 passou a "Atende
 | 2 | Hipótese a validar | Existe uma aposta escrita, com meta | Atende: aposta, meta e "saberemos quando" na seção 5 (revista em 16/11/2026) |
 | 3 | Fluxo principal completo | Uma pessoa conclui sem ajuda | Atende: `cd e2e && E2E_PORT=4391 npx playwright test`, 16/11/2026: 12 testes, 0 falhas, com o teste `filtra por gênero, abre o detalhe e volta com o filtro` (agora confere também onde assistir); no CI, job `e2e` verde no run [43823541888](https://github.com/douglasabnovato/movies/actions/runs/43823541888) do PR #103 (16/11/2026). No ar, 16/11/2026: `curl` no site deu HTTP 200. O teste com pessoas é validação de produto (#59) |
 | 4 | Escopo enxuto | O que não entra está registrado | Atende: seção 4 e "Fora do escopo" no `PLANO-DE-ACAO.md` (16/11/2026) |
-| 5 | Medição de uso | A métrica principal é coletada | Parcial: código do GoatCounter pronto (sem cookie, só no site publicado; rotas e evento `abriu-filme`), com testes no Jest e no e2e. O site no ar já tem o código (18/11/2026: `goatcounter.com/count` no `main.f917feb2.js` publicado), mas a conta não existe (`curl` em `douglasabnovato.goatcounter.com` deu 400, 18/11/2026; #58). Sem painel com visitas, não atende |
+| 5 | Medição de uso | A métrica principal é coletada | Parcial: código do GoatCounter pronto (sem cookie, só no site publicado; rotas e evento `abriu-filme`), com testes no Jest e no e2e. O site no ar já tem o código (18/11/2026: `goatcounter.com/count` no `main.f917feb2.js` publicado), e a conta responde desde 25/12; falta conferir visitas no painel (#58). Sem painel com visitas, não atende |
 | 6 | Falhas tratadas | Erro, vazio e carregamento têm resposta clara | Atende: `npx react-scripts test --watchAll=false`, 16/11/2026: 82 testes, 0 falhas, entre eles falha de rede (`Home.test.js` e `Details.test.js`), filme inexistente (`Details.test.js`), lista vazia e página além do total (`Home.test.js`) e o estado de carregando (`useFetch.test.js`); e2e `com retrato vencido e a API fora, o esqueleto volta ao bloco cinza` |
 | 7 | Desempenho aceitável | LCP de até 2,5 s no celular | Atende no ar: `npx lighthouse@12.8.2 https://douglasabnovato.github.io/movies/ --only-categories=performance --chrome-flags="--headless --no-sandbox"`, 18/11/2026 (20h30 a 20h33): 2,49, 2,34 e 2,53 s nas 3 primeiras execuções válidas (mediana 2,49 s); mais 2 válidas deram 2,35 e 2,32 s (mediana das 5: 2,35 s). TBT de 5 a 62 ms; FCP observado de 210 a 352 ms. Elemento do LCP: `div#shell-first > img`, o pôster do esqueleto. O Lighthouse só informou o elemento na 5ª execução; nas 4 primeiras, a auditoria `largest-contentful-paint-element` veio como `notApplicable`. Uma carga à parte no Playwright (Pixel 5, no site, 18/11/2026) confirmou o mesmo elemento pelo `PerformanceObserver`, aos 676 ms. Build medido: `main.f917feb2.js`, retrato de 16/11/2026 18:13 UTC (já vencido, com 53 h: a lista veio da API). A margem é pequena; o confronto em celular real segue com o responsável (#57). Detalhes na seção 7 |
 | 8 | Acessibilidade básica | axe e teclado | Atende: `cd e2e && E2E_PORT=4391 npx playwright test`, 16/11/2026, com `e2e/tests/acessibilidade.spec.js` (axe WCAG A e AA na Home, na lista filtrada e no detalhe, largura de desktop) e o teste `conclui o fluxo só com o teclado, com o foco visível`: 12 testes, 0 falhas. O axe achou `link-in-text-block` no crédito à JustWatch, corrigido neste ciclo. O app não tem tema escuro próprio (sem `prefers-color-scheme` no CSS); o axe roda só no claro. Leitor de tela não testado |
@@ -43,7 +43,7 @@ Revisão de 18/11/2026, 20:30 (regra das issues). O critério 7 passou a "Atende
 | 3 | Proteger a `main` e exigir CI verde | Feito pelo responsável: ruleset com `build-and-test` e `e2e` (conferido em 16/11/2026 e de novo em 18/11/2026; a #73 segue aberta em 09/12/2026, com o ruleset já ativo) |
 | 4 | Adicionar a atribuição exigida pela TMDB e trocar a marca principal | Feito |
 | 5 | Reduzir o LCP no celular para até 2,5 s | Feito no ar: mediana de 2,49 s em 18/11/2026 (#102); falta só o celular real, com o responsável (#57) |
-| 6 | Definir a hipótese e medir a chegada ao detalhe | Hipótese e meta definidas; GoatCounter no código e no site; falta a conta (#58) |
+| 6 | Definir a hipótese e medir a chegada ao detalhe | Hipótese e meta definidas; GoatCounter no código e no site; a conta responde desde 25/12; falta conferir visitas no painel (#58) |
 | 7 | Corrigir README e planos | Feito |
 | 8 | Decidir as issues #14, #18, #37 e #44 | Decidido: #14, #18 e #37 fechadas; #44 no PR #54 |
 | 9 | Testar com 5 pessoas e registrar o aprendizado | Com o responsável: roteiro em `docs/TESTE-USUARIOS.md` (#59) |
@@ -77,7 +77,7 @@ Tema 007, pixel perfect, cartão por filme e SEO com outra hospedagem, proxy da 
 
 As metas são um ponto de partida escolhido por julgamento, sem dados anteriores, e devem ser revistas depois da primeira medição.
 
-**Ferramenta:** GoatCounter, sem cookie, com o código `douglasabnovato` (decisão D5 de 10/11/2026). O código está na `main` e no site desde 16/11/2026. Ainda não há dado: a conta não existe (#58).
+**Ferramenta:** GoatCounter, sem cookie, com o código `douglasabnovato` (decisão D5 de 10/11/2026). O código está na `main` e no site desde 16/11/2026. Ainda não há número: a conta responde desde 25/12; falta conferir visitas no painel (#58).
 
 ### North Star
 
@@ -85,7 +85,7 @@ As metas são um ponto de partida escolhido por julgamento, sem dados anteriores
 
 **Por que esta:** abrir a ficha é o fim da tarefa principal, achar um filme para ver hoje. Uma visita só diz que alguém abriu a página. A North Star usa o mesmo evento da métrica acima, mas conta o volume por semana; a chegada ao detalhe (fichas ÷ visitas à Home) continua como a régua da hipótese. Limites: quem entra direto por um link de ficha também conta, e um bloqueador de anúncios pode impedir a contagem.
 
-**Valor de hoje:** ainda não há número. A conta do GoatCounter não existe (#58). Quando existir, o responsável lê o painel, e o número entra aqui com a data e a fonte.
+**Valor de hoje:** ainda não há número. No GoatCounter, a conta responde desde 25/12; falta conferir visitas no painel (#58). O responsável lê o painel, e o número entra aqui com a data e a fonte.
 
 ## 6. Cobertura dos testes
 
