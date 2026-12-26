@@ -102,7 +102,7 @@ Principais mudanças deste ciclo: chave só por variável de ambiente, erros tip
 | Fechar a issue dos alertas | Os alertas estão ligados (23 abertos em 18/11/2026, todos com ADR) | #99 |
 | Fechar a issue do ciclo de 07/11 | PRs #88 e #91 mesclados; o deploy publicou o build de 16/11/2026 | #90 |
 | Fechar a issue da proteção | O ruleset já exige `build-and-test` e `e2e` (conferido em 18/11/2026) | #73 |
-| Medir o uso | Criar a conta do GoatCounter com o código `douglasabnovato` | #58 |
+| Medir o uso | Conferir as visitas no painel do GoatCounter (a conta responde desde 25/12) | #58 |
 | Testar com 5 pessoas | Aplicar [`docs/TESTE-USUARIOS.md`](docs/TESTE-USUARIOS.md) | #59 |
 | Conferir a largura de 768 px | Abrir o site em um aparelho real | #57 |
 | Renovar o retrato da Home | Decidir se o workflow publica de novo todo dia | #83 |

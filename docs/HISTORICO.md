@@ -4,7 +4,7 @@ Trechos que saíram do README em 25/12/2026, sem mudança no texto. O estado atu
 
 ## Estado e próximos passos (ciclo de 18/11/2026)
 
-Nível: Vitrine (N2). **10 de 12** critérios do MVP atendidos; **Finalizado: não** (09/12/2026). O critério 9 tem 12 alertas do Dependabot sem decisão em 25/12/2026, de 33 abertos: entraram o #98 (`css-what`), o #101 e o #102 (`domutils`), de desenvolvimento, e o GitHub retirou o #82. Em 12/12/2026 eram 10 (os 8 da #126, de 02 a 09/12/2026, 7 no corpo da issue e o #90 num comentário, e o #95 `webpack-dev-middleware` e o #96 `cross-spawn`, ambos altos e de desenvolvimento, criados em 12/12/2026 UTC, o #95 às 22h27 de 11/12 em Brasília; triagem geral na #117), 2 deles de runtime no `react-router`, e a conta do GoatCounter (critério 5, #58) depende do responsável. O critério 7 passou a "Atende" em 18/11/2026: LCP móvel no site publicado com mediana de 2,49 s (3 execuções; 2,35 s em 5), com o pôster do esqueleto como LCP (#102). Em 18/11/2026, os 23 alertas abertos tinham risco aceito, 2 do `react-router` na [ADR-008](adr/ADR-008-react-router-6-risco-aceito.md) e 21, só de desenvolvimento e presos ao Create React App, na [ADR-009](adr/ADR-009-alertas-de-desenvolvimento-aceitos.md). Site publicado respondendo com HTTP 200: https://douglasabnovato.github.io/movies/
+Nível: Vitrine (N2). **10 de 12** critérios do MVP atendidos; **Finalizado: não** (09/12/2026). O critério 9 tem 12 alertas do Dependabot sem decisão em 25/12/2026, de 33 abertos: entraram o #98 (`css-what`), o #101 e o #102 (`domutils`), de desenvolvimento, e o GitHub retirou o #82. Em 12/12/2026 eram 10 (os 8 da #126, de 02 a 09/12/2026, 7 no corpo da issue e o #90 num comentário, e o #95 `webpack-dev-middleware` e o #96 `cross-spawn`, ambos altos e de desenvolvimento, criados em 12/12/2026 UTC, o #95 às 22h27 de 11/12 em Brasília; triagem geral na #117), 2 deles de runtime no `react-router`, e a conferência das visitas no painel do GoatCounter (critério 5, #58) depende do responsável. O critério 7 passou a "Atende" em 18/11/2026: LCP móvel no site publicado com mediana de 2,49 s (3 execuções; 2,35 s em 5), com o pôster do esqueleto como LCP (#102). Em 18/11/2026, os 23 alertas abertos tinham risco aceito, 2 do `react-router` na [ADR-008](adr/ADR-008-react-router-6-risco-aceito.md) e 21, só de desenvolvimento e presos ao Create React App, na [ADR-009](adr/ADR-009-alertas-de-desenvolvimento-aceitos.md). Site publicado respondendo com HTTP 200: https://douglasabnovato.github.io/movies/
 
 **O que foi feito no ciclo de 18/11/2026**
 - LCP medido no ar com o build de 16/11/2026: 2,49, 2,34, 2,53, 2,35 e 2,32 s (#102), mesmo com o retrato da Home vencido.
@@ -21,7 +21,7 @@ Nível: Vitrine (N2). **10 de 12** critérios do MVP atendidos; **Finalizado: n�
 - O e2e aceita `E2E_PORT` para rodar local numa porta própria.
 
 **O que foi feito no ciclo de 10/11/2026 (PRs #93 e #94; na `main` pelo PR #91, em 16/11/2026)**
-- Medição com GoatCounter pronta no código, sem cookie e só no site publicado: conta cada rota e o evento `abriu-filme`; falta a conta.
+- Medição com GoatCounter pronta no código, sem cookie e só no site publicado: conta cada rota e o evento `abriu-filme`; a conta responde desde 25/12, e falta conferir visitas no painel.
 - Critério 3 em "Atende" pelo e2e do fluxo no CI e pelo site no ar com a TMDB respondendo (decisão D2); o teste com pessoas segue na #59.
 
 **O que foi feito no ciclo de 09/11/2026 (PR #92)**
@@ -42,7 +42,7 @@ Nível: Vitrine (N2). **10 de 12** critérios do MVP atendidos; **Finalizado: n�
 - [#102](https://github.com/douglasabnovato/movies/issues/102) LCP no ar registrado no `docs/MVP.md` (fechada em 19/11/2026); [#57](https://github.com/douglasabnovato/movies/issues/57) fica com o responsável, para o celular real.
 - [#101](https://github.com/douglasabnovato/movies/issues/101) Node alinhado ao CI (fechada em 19/11/2026).
 - [#89](https://github.com/douglasabnovato/movies/issues/89) Pôster do retrato vencido, conferido no ar em 18/11/2026 (segue aberta em 09/12/2026, já com o código na `main`).
-- [#58](https://github.com/douglasabnovato/movies/issues/58) Criar a conta do GoatCounter com o código `douglasabnovato` (responsável; o código já está pronto).
+- [#58](https://github.com/douglasabnovato/movies/issues/58) Conferir as visitas no painel do GoatCounter (a conta responde desde 25/12; responsável).
 - [#59](https://github.com/douglasabnovato/movies/issues/59) Validar com pessoas de fora (responsável).
 - [#83](https://github.com/douglasabnovato/movies/issues/83) Renovar o retrato da Home todos os dias (responsável).
 - [#100](https://github.com/douglasabnovato/movies/issues/100) Atualizar o react-router para a versão 7 (alerta moderado do `npm audit`).
