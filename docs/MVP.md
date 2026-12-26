@@ -140,6 +140,7 @@ Medir o gargalo antes de corrigir: a fase de cada métrica mostra o limite do ga
 
 ## Histórico
 
+- 25/12/2026, 21h20: correções compatíveis no `package-lock.json`, só na branch de trabalho; os alertas só fecham quando isso chegar à `main`. Desempenho no ar, mediana de 3 no celular: nota 98, LCP 2,36 s, TBT 3 ms, CLS 0,001. Cartão de compartilhamento de 1200x630. Nenhum critério muda.
 - 25/12/2026: 33 alertas abertos e 12 sem decisão, com o #98 (`css-what`), o #101 e o #102 (`domutils`), de desenvolvimento; o #82 foi retirado pelo GitHub. Nenhum critério muda.
 - 22/12/2026: seção North Star com a métrica proposta (#118). Sem mudar critérios.
 - 12/12/2026: o **Finalizado** passa a 10 alertas sem decisão: entraram o #95 (`webpack-dev-middleware`, 01:27Z, 22h27 de 11/12 em Brasília) e o #96 (`cross-spawn`, 05:46Z, 02h46 de 12/12), altos e de desenvolvimento; 31 abertos no `gh api`. O critério 9 passa a citar a mesma contagem. Sem mudar critérios (o 9 já era Parcial).
