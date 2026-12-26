@@ -11,8 +11,12 @@
 </p>
 
 <p align="center" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-  <img alt="Página inicial do Movies, com a busca por nome e os filtros por gênero" src="./.github/tela-2026-12-25.png" width="700">
+  <img alt="Início no computador: a chamada, a busca pelo nome, os filtros por gênero e o começo dos pôsteres" src="./.github/inicio-computador-2026-12-26.jpg" width="400px">
+  <img alt="Detalhe de Duna: Parte Três no computador: pôster, data, gêneros, avaliação de 74%, sinopse e equipe" src="./.github/detalhe-computador-2026-12-26.jpg" width="400px">
+  <img alt="Início no celular, a 375 px: a busca, os filtros e os primeiros pôsteres" src="./.github/inicio-celular-2026-12-26.jpg" width="150px">
 </p>
+
+<p align="center"><em>Telas do site em 26/12/2026, antes de o topo ficar menor e a primeira fileira de filmes subir. Filmes, pôsteres e notas vêm da API do TMDB.</em></p>
 
 ---
 
