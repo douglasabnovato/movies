@@ -58,8 +58,8 @@ a {
 }
 
 .slogan {
-  height: 28vh;
-  width: 100vw;
+  /* Altura do texto: a faixa de 28% da tela empurrava os filmes para fora da primeira tela */
+  padding: 20px 32px 12px;
 
   display: flex;
   justify-content: center;
@@ -67,13 +67,11 @@ a {
 }
 
 .slogan-text {
-  width: 58vw;
-
-  font-family: "Roboto";
+  font-family: "Roboto", sans-serif;
   font-style: normal;
   font-weight: 700;
-  font-size: 48px;
-  line-height: 56px;
+  font-size: 32px;
+  line-height: 40px;
   text-align: center;
   letter-spacing: -0.005em;
   color: #ffffff;
@@ -83,18 +81,20 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100vw;
+  padding-inline: 32px;
 }
 
 .filter-container {
-  margin-block-end: 64px;
+  width: 100%;
+  max-width: 1400px;
+  padding-block-end: 20px;
 }
 
 .filter-text {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: "Roboto";
+  font-family: "Roboto", sans-serif;
   font-style: normal;
   font-weight: 700;
   font-size: 14px;
@@ -102,18 +102,30 @@ a {
 
   color: #ffffff;
 
-  padding: 10px 25px;
+  padding: 0 25px 8px;
 }
 
 .filter-box {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 2fr));
-  grid-auto-rows: 50px;
-  grid-gap: 2px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-auto-rows: 44px;
+  gap: 8px;
 
-  width: 80vw;
-  /* Reserva o espaço dos gêneros, que chegam depois, para a lista não saltar */
-  min-height: 154px;
+  /* Reserva o espaço dos gêneros, que chegam depois, para a lista não saltar. Com os 19 gêneros da TMDB, cada linha tem
+     44 px e 8 de espaço: 3 linhas a partir de 1180 px (já com a barra de rolagem), 4 a partir de 864 e 5 abaixo disso (#123) */
+  min-height: 148px;
+}
+
+@media (max-width: 1179px) {
+  .filter-box {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 863px) {
+  .filter-box {
+    min-height: 252px;
+  }
 }
 
 .filter-tag {
@@ -130,7 +142,7 @@ a {
 }
 
 .filter-tag h1 {
-  font-family: "Roboto";
+  font-family: "Roboto", sans-serif;
   font-style: normal;
   font-weight: 700;
   font-size: 16px;
@@ -147,10 +159,9 @@ a {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   justify-content: center;
-  align-items: center;
+  align-items: start;
   gap: 0.05rem;
-  width: 100vw;
-  padding-block: 29px;
+  padding-block: 20px;
   padding-inline: 112px;
 }
 
@@ -170,7 +181,7 @@ a {
 }
 
 .title-movie {
-  font-family: "Roboto";
+  font-family: "Roboto", sans-serif;
   font-style: normal;
   font-weight: 700;
   font-size: 16px;
@@ -183,7 +194,7 @@ a {
 }
 
 .title-date {
-  font-family: "Roboto";
+  font-family: "Roboto", sans-serif;
   font-style: normal;
   font-weight: 700;
   font-size: 14px;
@@ -203,7 +214,7 @@ a {
 }
 
 .contagem {
-  font-family: "Roboto";
+  font-family: "Roboto", sans-serif;
   font-style: normal;
   font-weight: 700;
   font-size: 16px;
@@ -243,8 +254,8 @@ a {
   background: #ffffff;
   border: 1px solid #ffffff;
   border-radius: 4px;
-  padding: 8px 16px;
-  margin: 3px 2px;
+  padding: 8px 12px;
+  margin: 0;
   cursor: pointer;
   font-family: "Roboto", sans-serif;
   font-weight: 700;
@@ -299,15 +310,12 @@ a {
    ========================================================================== */
 
 @media (max-width: 768px) {
-  /* 1. Ajuste da escala base */
-  :root {
-    font-size: 50%; /* Reduz proporcionalmente a escala rem para telas menores */
-  }
+  /* 1. A escala base é a mesma da mesa (1rem = 10px): a raiz a 50% encolhia o site inteiro no celular (#123) */
 
   /* 2. Topo e Navbar */
   .top {
     height: auto;
-    padding-bottom: 24px;
+    padding-bottom: 8px;
   }
 
   .navbar {
@@ -322,47 +330,54 @@ a {
 
   /* 3. Slogan - Ajuste do tamanho da fonte e espaçamento */
   .slogan {
-    margin: 20px 16px;
-    height: auto;
-    width: auto;
+    padding: 16px 16px 4px;
   }
 
   .slogan-text {
-    font-size: 2.4rem;
-    line-height: 3.2rem;
+    font-size: 2.2rem;
+    line-height: 2.8rem;
     text-align: left;
     max-width: 100%;
   }
 
-  /* 4. Painel de Filtros - Exibição em carrossel/wrap otimizado */
+  /* 4. Painel de Filtros - uma faixa que rola para o lado, com todos os gêneros */
   .filter {
-    padding: 0 16px;
+    padding: 0;
   }
 
   .filter-container {
-    width: 100%;
+    padding-block-end: 4px;
   }
 
-  /* Até 768 px o html fica em 50% (1rem = 8px): nenhum texto abaixo de 1.5rem (12px), o mínimo do audit font-size (#113) */
   .filter-text {
-    font-size: 1.5rem;
-    margin-bottom: 12px;
+    font-size: 1.4rem;
+    justify-content: flex-start;
+    padding: 0 16px 2px;
   }
 
   .filter-box {
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
-    justify-content: flex-start;
-    /* As linhas ficam no topo: a folga da reserva não estica as etiquetas */
-    align-content: flex-start;
-    min-height: 100px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* O respiro em cima e embaixo deixa o contorno do foco inteiro dentro da faixa */
+    padding: 6px 32px 6px 16px;
+    min-height: 56px;
+    /* O fim esmaecido mostra que a faixa continua */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
   }
 
+  .filter-box::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Alvo de toque de 44 px (#123) */
   .filter-tag {
     padding: 6px 12px;
-    font-size: 1.5rem;
-    margin: 0;
+    font-size: 1.4rem;
+    min-height: 44px;
+    flex: none;
   }
 
   /* 5. Grid de Filmes */
@@ -382,7 +397,7 @@ a {
   }
 
   .title-date {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
 }
 /* --- Barra de Pesquisa Global (Issue #26) --- */
@@ -390,12 +405,13 @@ a {
 .search-bar-container {
   max-width: 1050px;
   width: 100%;
-  margin: 20px auto;
+  margin: 12px auto;
   padding: 0 16px;
 }
 
 .search-input {
   width: 100%;
+  text-overflow: ellipsis;
   padding: 14px 20px;
   font-size: 1.6rem;
   font-family: "Roboto", sans-serif;
@@ -474,29 +490,3 @@ a {
   }
 }
 
-/* Em celulares estreitos, os gêneros ocupam mais linhas. Reserva medida com os 19 gêneros da TMDB e as etiquetas a 12 px
-   (#113): cada linha tem 36 px (28 da etiqueta e 8 do gap). Os cortes ficam cerca de 16 px acima da largura em que a linha
-   a mais aparece, para sobrar folga se a fonte do site quebrar um pouco antes que a do teste */
-@media (max-width: 687px) {
-  .filter-box {
-    min-height: 136px;
-  }
-}
-
-@media (max-width: 559px) {
-  .filter-box {
-    min-height: 172px;
-  }
-}
-
-@media (max-width: 423px) {
-  .filter-box {
-    min-height: 208px;
-  }
-}
-
-@media (max-width: 399px) {
-  .filter-box {
-    min-height: 244px;
-  }
-}
