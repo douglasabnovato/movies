@@ -7,9 +7,12 @@
 </p>
 
 <p align="center" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-  <img alt="TMDB Preview Desktop 1" src="./.github/api-tmdb-1.jpg" width="400px">
-  <img alt="TMDB Preview Desktop 3" src="./.github/api-tmdb-3.jpg" width="400px">
+  <img alt="Início no computador: a chamada, a busca pelo nome, os filtros por gênero e o começo dos pôsteres" src="./.github/inicio-computador-2026-12-26.jpg" width="400px">
+  <img alt="Detalhe de Duna: Parte Três no computador: pôster, data, gêneros, avaliação de 74%, sinopse e equipe" src="./.github/detalhe-computador-2026-12-26.jpg" width="400px">
+  <img alt="Início no celular, a 375 px: a busca, os filtros e os primeiros pôsteres" src="./.github/inicio-celular-2026-12-26.jpg" width="150px">
 </p>
+
+<p align="center"><em>Telas do site no ar em 26/12/2026. Filmes, pôsteres e notas vêm da API do TMDB.</em></p>
 
 ---
 
@@ -253,6 +256,9 @@ Acompanhamento dos ciclos de desenvolvimento dedicados à construção do MVP:
 ## 🎨 Layout da Aplicação
 
 ### Visualização Desktop
+
+*Telas de 2023, da versão anterior.*
+
 <p align="center" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
   <img alt="Desktop 1" src="./.github/api-tmdb-1.jpg" width="380px">
   <img alt="Desktop 2" src="./.github/api-tmdb-2.jpg" width="380px">
