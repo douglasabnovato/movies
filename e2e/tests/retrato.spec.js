@@ -106,3 +106,18 @@ for (const [caso, idadeMs] of [
     expect(pedidos.filter((url) => url.includes("image.tmdb.org"))).toEqual([]);
   });
 }
+
+for (const [caso, tmdbNoAr, esperado] of [
+  ["o cartão tenta a TMDB", true, /image\.tmdb\.org\/t\/p\/w342\/velho\.jpg$/],
+  ["e a TMDB também, o cartão mostra a imagem de reserva", false, /placeholder\.svg$/],
+]) {
+  test(`com a cópia do pôster quebrada no site, ${caso}`, async ({ page }) => {
+    await prepararRetrato(page, { idadeMs: HORA, popular: RETRATO, posterNoSite: "static/poster-velho.webp" });
+    await page.route("**/static/poster-velho.webp", (route) => route.fulfill({ status: 404, body: "" }));
+    if (!tmdbNoAr) await page.route("https://image.tmdb.org/**", (route) => route.abort());
+    await page.goto("/");
+    const cartao = page.locator(".film img").first();
+    await expect(cartao).toHaveAttribute("src", esperado);
+    await expect.poll(() => cartao.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+  });
+}
