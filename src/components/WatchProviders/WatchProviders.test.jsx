@@ -1,4 +1,4 @@
-/* WatchProviders.test.js · onde assistir no Brasil, com e sem dados, e o crédito à JustWatch. */
+/* WatchProviders.test.jsx · onde assistir no Brasil, com e sem dados, e o crédito à JustWatch. */
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import WatchProviders, { mapWatchProviders } from "./index";
 
@@ -80,4 +80,4 @@ describe("Components / WatchProviders", () => {
     expect(screen.getByRole("link", { name: "JustWatch" })).toBeInTheDocument();
   });
 });
-/* fim de WatchProviders.test.js */
+/* fim de WatchProviders.test.jsx */

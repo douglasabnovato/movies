@@ -18,7 +18,7 @@ flowchart LR
 
 | Contêiner | Tecnologia | Responsabilidade |
 |---|---|---|
-| SPA | React 18 + React Router 6 (HashRouter), CRA 5 | Interface, estado de filtros na URL, cache em memória |
+| SPA | React 18 + React Router 7 (HashRouter), Vite 8 | Interface, estado de filtros na URL, cache em memória |
 | Hospedagem | GitHub Pages (gratuito) | Servir o build estático |
 | CI | GitHub Actions | Testes, build com a chave vinda de *secret* e deploy |
 
@@ -149,7 +149,7 @@ Erros normalizados pela classe `TmdbError`:
 - **Decisão:** o job `build-and-test` roda lint, testes com cobertura mínima e build, com permissão de leitura e sem a chave. O job `deploy` só roda em push na `main`, depois da verificação, e é o único com permissão de escrita e acesso ao secret.
 - **Consequência:** só a `main` publica, e avisos de lint ou build bloqueiam a entrega. O build é feito duas vezes, um custo aceito pela separação do secret.
 
-### ADR-008 — Manter o react-router 6 até a migração para a 7
+### ADR-008 — Manter o react-router 6 até a migração para a 7 (substituída em 27/12/2026, com o react-router 7)
 
 Registrada em arquivo próprio: [`adr/ADR-008-react-router-6-risco-aceito.md`](adr/ADR-008-react-router-6-risco-aceito.md).
 
@@ -157,6 +157,10 @@ Registrada em arquivo próprio: [`adr/ADR-008-react-router-6-risco-aceito.md`](a
 
 Registrada em arquivo próprio: [`adr/ADR-009-alertas-de-desenvolvimento-aceitos.md`](adr/ADR-009-alertas-de-desenvolvimento-aceitos.md). Os 21 alertas presos ao `react-scripts` 5.0.1 não chegam ao site (16/11/2026).
 
+### ADR-010 — Vite no lugar do Create React App
+
+Registrada em arquivo próprio: [`adr/ADR-010-vite-no-lugar-do-create-react-app.md`](adr/ADR-010-vite-no-lugar-do-create-react-app.md). Tira os alertas da ADR-009, com as mesmas telas e a mesma pasta `build/` (27/12/2026).
+
 ## 6. Fora do escopo deste ciclo
 
-Favoritos, PWA/offline, Open Graph, TanStack Query, testes E2E e a migração do Create React App para Vite. A ordem está em `docs/PLANO-ESTRATEGICO.md`.
+Favoritos, PWA/offline, Open Graph, TanStack Query e testes E2E. A ordem está em `docs/PLANO-ESTRATEGICO.md`.

@@ -3,7 +3,7 @@
  * paginação e estado sincronizado na URL. Trata carregando, vazio, erro e sucesso.
  */
 import React, { useState, useEffect, useRef } from "react";
-import { Link, createSearchParams, useSearchParams } from "react-router-dom";
+import { Link, createSearchParams, useSearchParams } from "react-router";
 import Pagination from "../../components/Pagination";
 import ErrorState from "../../components/ErrorState";
 import { MovieCardSkeleton } from "../../components/Skeleton";

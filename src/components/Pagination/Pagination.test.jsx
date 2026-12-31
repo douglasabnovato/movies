@@ -1,4 +1,4 @@
-/* Pagination.test.js · janela de páginas e acessibilidade. */
+/* Pagination.test.jsx · janela de páginas e acessibilidade. */
 import { render, screen, fireEvent } from "@testing-library/react";
 import Pagination, { getPageWindow } from "./index";
 
@@ -23,7 +23,7 @@ describe("Components / Pagination", () => {
   });
 
   it("chama onPageChange com a página escolhida", () => {
-    const onPageChange = jest.fn();
+    const onPageChange = vi.fn();
     render(<Pagination currentPage={3} totalPages={10} onPageChange={onPageChange} />);
     fireEvent.click(screen.getByRole("button", { name: "Próxima página" }));
     fireEvent.click(screen.getByRole("button", { name: "Última página" }));
@@ -31,4 +31,4 @@ describe("Components / Pagination", () => {
     expect(onPageChange.mock.calls).toEqual([[4], [10], [5]]);
   });
 });
-/* fim de Pagination.test.js */
+/* fim de Pagination.test.jsx */

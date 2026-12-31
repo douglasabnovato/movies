@@ -21,7 +21,7 @@ export class TmdbError extends Error {
 
 /* Lê a chave no momento da chamada para permitir configurar o ambiente nos testes. */
 function getApiKey() {
-  return process.env.REACT_APP_TMDB_KEY;
+  return import.meta.env.REACT_APP_TMDB_KEY;
 }
 
 /* Monta a chave do cache sem a credencial, ordenando os parâmetros para evitar duplicatas. */

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <link rel="shortcut icon" href="%PUBLIC_URL%/movie.png" type="image/x-icon" />
+    <link rel="shortcut icon" href="/movie.png" type="image/x-icon" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#2d0c5e" />
     <!-- Valem para todas as páginas: o HashRouter não entrega ao robô a rota depois do # -->
@@ -121,6 +121,25 @@
   </head>
   <body>
     <noscript>Você precisa habilitar o JavaScript para executar esta aplicação.</noscript>
+    <!-- Só aparece se o React não montar: navegador antigo ou arquivo que não chegou. O script usa sintaxe antiga de propósito -->
+    <p id="aviso-navegador" role="alert" style="display: none; margin: 0; padding: 12px 16px; background: #fff3cd; color: #333; text-align: center"></p>
+    <script>
+      window.addEventListener("load", function () {
+        /* O React espera o pôster do esqueleto por até 2,5 s antes de montar. */
+        setTimeout(function () {
+          if (!document.getElementById("app-shell")) return;
+          var notice = document.getElementById("aviso-navegador");
+          notice.style.display = "block";
+          notice.textContent = "A página não abriu. Recarregue. Se continuar assim, atualize o navegador.";
+          /* Se o React montar mais tarde, num aparelho lento, o aviso sai. */
+          var timer = setInterval(function () {
+            if (document.getElementById("app-shell")) return;
+            notice.style.display = "none";
+            clearInterval(timer);
+          }, 500);
+        }, 5000);
+      });
+    </script>
     <div id="root">
       <!-- Esqueleto da Home, trocado pelo React: conteúdo antes do JavaScript, com as mesmas classes da página -->
       <div class="app-container" id="app-shell">
@@ -134,6 +153,7 @@
           <section class="films"><div class="film-skeleton" id="shell-first"><div class="skeleton-poster pulse"></div><div class="skeleton-title pulse"></div><div class="skeleton-date pulse"></div></div><div class="film-skeleton"><div class="skeleton-poster pulse"></div><div class="skeleton-title pulse"></div><div class="skeleton-date pulse"></div></div><div class="film-skeleton"><div class="skeleton-poster pulse"></div><div class="skeleton-title pulse"></div><div class="skeleton-date pulse"></div></div><div class="film-skeleton"><div class="skeleton-poster pulse"></div><div class="skeleton-title pulse"></div><div class="skeleton-date pulse"></div></div></section>
         </main>
       </div>
-    </div> 
+    </div>
+    <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>

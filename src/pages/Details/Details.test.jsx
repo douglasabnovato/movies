@@ -1,21 +1,18 @@
-/* Details.test.js · mapeamento da resposta única e estados da página. */
+/* Details.test.jsx · mapeamento da resposta única e estados da página. */
 import { render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Routes, Route } from "react-router-dom";
+import { MemoryRouter, Routes, Route } from "react-router";
 import Details, { mapMovieResponse } from "./index";
 import { tmdbService, TmdbError } from "../../services/tmdbApi";
 
-jest.mock("../../services/tmdbApi", () => {
-  const actual = jest.requireActual("../../services/tmdbApi");
-  return { ...actual, tmdbService: { getMovieFull: jest.fn() } };
+vi.mock("../../services/tmdbApi", async () => {
+  const actual = await vi.importActual("../../services/tmdbApi");
+  return { ...actual, tmdbService: { getMovieFull: vi.fn() } };
 });
 
 /* Renderiza a página na rota /movie/:id. */
 function renderAt(path, state) {
   return render(
-    <MemoryRouter
-      initialEntries={[{ pathname: path, state }]}
-      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-    >
+    <MemoryRouter initialEntries={[{ pathname: path, state }]}>
       <Routes>
         <Route path="/movie/:id" element={<Details />} />
       </Routes>
@@ -25,7 +22,7 @@ function renderAt(path, state) {
 
 describe("Pages / Details", () => {
   beforeEach(() => {
-    window.scrollTo = jest.fn();
+    window.scrollTo = vi.fn();
   });
 
   it("separa elenco, equipe, trailer e recomendações", () => {
@@ -131,4 +128,4 @@ describe("Pages / Details", () => {
     expect(screen.getByRole("link", { name: "Voltar para a lista" })).toBeInTheDocument();
   });
 });
-/* fim de Details.test.js */
+/* fim de Details.test.jsx */

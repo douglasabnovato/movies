@@ -5,13 +5,15 @@
  */
 export const GOATCOUNTER_URL = "https://douglasabnovato.goatcounter.com/count";
 export const EVENTO_ABRIU_FILME = "abriu-filme";
+/* Os sites do portfólio dividem a mesma conta: o prefixo separa o Movies no painel. */
+export const PREFIXO_PAINEL = "/movies";
 
 const LOCAIS = ["localhost", "127.0.0.1", "[::1]", ""];
 
 /* Lê o ambiente atual; os testes passam um ambiente próprio. */
 function ambienteAtual() {
   return {
-    producao: process.env.NODE_ENV === "production",
+    producao: import.meta.env.PROD,
     hostname: typeof window === "undefined" ? "" : window.location.hostname,
     automatizado: typeof navigator !== "undefined" && navigator.webdriver === true,
   };
@@ -41,7 +43,7 @@ export function iniciarMedicao(amb = ambienteAtual()) {
 export function registrarRota(rota) {
   const gc = typeof window === "undefined" ? undefined : window.goatcounter;
   if (!gc || !gc.count) return;
-  gc.count({ path: rota });
+  gc.count({ path: `${PREFIXO_PAINEL}${rota}` });
   if (rota.startsWith("/movie/")) {
     gc.count({ path: EVENTO_ABRIU_FILME, title: EVENTO_ABRIU_FILME, event: true });
   }

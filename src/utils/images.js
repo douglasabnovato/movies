@@ -3,7 +3,7 @@
  */
 const IMAGE_BASE = "https://image.tmdb.org/t/p";
 
-export const PLACEHOLDER = `${process.env.PUBLIC_URL || ""}/placeholder.svg`;
+export const PLACEHOLDER = `${import.meta.env.BASE_URL}placeholder.svg`;
 
 /* Devolve a URL da imagem no tamanho pedido ou o placeholder local. */
 export function imageUrl(path, size = "w500") {

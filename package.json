@@ -2,73 +2,49 @@
   "name": "movies",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://douglasabnovato.github.io/movies",
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.30.6"
+    "react-router": "^7.18.5"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "lint": "eslint src --ext .js --max-warnings 0",
-    "test:ci": "react-scripts test --watchAll=false --coverage",
+    "start": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "lint": "eslint src scripts --max-warnings 0",
+    "test:ci": "vitest run --coverage",
     "format": "prettier --write",
     "prepare": "husky",
     "postbuild": "node scripts/inline-css.js && node scripts/home-snapshot.js",
     "test:scripts": "node --test scripts/home-snapshot.test.js"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "@vitest/coverage-v8": "^5.0.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
     "husky": "^9.1.7",
+    "jsdom": "^31.0.1",
     "lint-staged": "^15.5.2",
     "prettier": "^3.9.10",
-    "react-scripts": "^5.0.1"
+    "vite": "^8.4.6",
+    "vitest": "^5.0.5"
   },
   "lint-staged": {
-    "src/**/*.js": [
+    "src/**/*.{js,jsx}": [
       "eslint --max-warnings 0",
       "prettier --write"
     ],
     "src/**/*.css": "prettier --write"
   },
-  "jest": {
-    "collectCoverageFrom": [
-      "src/**/*.js",
-      "!src/index.js"
-    ],
-    "coverageThreshold": {
-      "global": {
-        "statements": 85,
-        "branches": 80,
-        "functions": 80,
-        "lines": 85
-      }
-    }
-  },
   "engines": {
-    "node": ">=22.12"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   }
 }

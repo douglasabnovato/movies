@@ -4,7 +4,7 @@ import { useFetch } from "./useFetch";
 
 describe("Hooks / useFetch", () => {
   it("começa carregando e entrega os dados", async () => {
-    const loader = jest.fn().mockResolvedValue({ results: [1, 2, 3] });
+    const loader = vi.fn().mockResolvedValue({ results: [1, 2, 3] });
     const { result } = renderHook(() => useFetch(loader, []));
     expect(result.current.loading).toBe(true);
     await waitFor(() => expect(result.current.loading).toBe(false));
@@ -14,7 +14,7 @@ describe("Hooks / useFetch", () => {
   });
 
   it("expõe o erro e recarrega com retry", async () => {
-    const loader = jest
+    const loader = vi
       .fn()
       .mockRejectedValueOnce(Object.assign(new Error("Sem conexão"), { kind: "network" }))
       .mockResolvedValueOnce("ok");

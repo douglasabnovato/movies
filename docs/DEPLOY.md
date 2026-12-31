@@ -4,7 +4,7 @@ Plano de ação para publicar o catálogo de filmes em hospedagem gratuita.
 
 ## 1. Desafio
 
-Publicar uma SPA em Create React App que consome a API da TMDB, sem deixar a chave no código-fonte, com deploy automático e sem custo.
+Publicar uma SPA em React que consome a API da TMDB, sem deixar a chave no código-fonte, com deploy automático e sem custo.
 
 ## 2. Conteúdo
 
@@ -23,9 +23,9 @@ Publicar uma SPA em Create React App que consome a API da TMDB, sem deixar a cha
 
 ### O que está pronto no projeto
 
-- `HashRouter` (rotas funcionam no Pages sem configuração extra) e `"homepage"` apontando para o Pages.
+- `HashRouter` (rotas funcionam no Pages sem configuração extra) e caminhos relativos no build (`base: "./"` no `vite.config.mjs`).
 - Workflow com testes, build e publicação, no Node 22 (`node-version: 22` no `ci.yml`).
-- Versão do Node: 22.12 ou superior, a mesma faixa do `engines` no `package.json`, do README e do CI.
+- Versão do Node: 22.22.2 ou superior, a mesma faixa do `engines` no `package.json` e do README; o CI usa a versão 22 mais nova.
 - Verificação: `npm ci` limpo, `npm run lint`, `npm run test:ci` e `npm run build`.
 
 ### Regra de publicação

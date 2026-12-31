@@ -130,4 +130,7 @@ test("no site publicado, abrir um filme conta a rota e o evento abriu-filme", as
   await expect
     .poll(() => page.evaluate(() => window.contagens || []))
     .toContainEqual({ path: "abriu-filme", title: "abriu-filme", event: true });
+  const contagens = await page.evaluate(() => window.contagens);
+  expect(contagens).toContainEqual({ path: "/movies/" });
+  expect(contagens.filter((c) => !c.event).every((c) => c.path.startsWith("/movies/"))).toBe(true);
 });

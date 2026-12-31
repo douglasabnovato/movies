@@ -1,6 +1,6 @@
 # ADR-008 — Manter o react-router 6 até a migração para a 7
 
-- **Situação:** aceita em 16/11/2026, até a #100 ser concluída.
+- **Situação:** substituída em 27/12/2026 pela subida para o `react-router` 7.18.5 (#100). O texto abaixo fica como registro; ver a nota no fim.
 - **Aceite do responsável:** em 16/11/2026, ele aceitou o risco com as palavras "aceito o risco.", no chat da sessão DG líder. A migração para o react-router 7 segue na #100, no próximo ciclo.
 - **Numeração:** continua a série ADR-001 a ADR-007 de [`ARQUITETURA.md`](../ARQUITETURA.md), seção 5.
 
@@ -30,3 +30,16 @@ Manter o `react-router-dom` 6.30.6 e aceitar os 2 alertas até a migração para
 ## Como desfazer
 
 Concluir a #100: atualizar para o `react-router-dom` 7.18.5 ou superior, rever o `HashRouter` e as `future flags`, rodar Jest, `test:scripts`, e2e e build, e conferir `npm audit --omit=dev` sem alertas do `react-router`. Depois, marcar esta ADR como substituída.
+
+## Nota de 27/12/2026
+
+O `react-router-dom` 6.30.6 saiu, e entrou o `react-router` 7.18.5, que na versão 7 reúne os dois pacotes. Ele corrige os 4 alertas de produção: #18 e #19, aceitos nesta ADR, e #78 e #79, de dezembro.
+
+| Alerta | Gravidade | O projeto usava a parte atingida? |
+|---|---|---|
+| #79, GHSA-x8j4-g9rr-8j87 | alta | **Sim.** O `HashRouter` e o `Routes` de `src/index.js` comparam o endereço com as rotas. Um link com milhares de barras prende a aba de quem o abre; não atinge outras pessoas nem vaza dado |
+| #78, GHSA-7m2v-44vx-v55w | média | Não. Atinge o `redirect()` do modo de dados, que o projeto não usa |
+| #19, GHSA-wrjc-x8rr-h8h6 | média | Não. Todo `<Link>` é montado pelo próprio app |
+| #18, GHSA-337j-9hxr-rhxg | média | Não. Não há renderização no servidor |
+
+O código mudou pouco: a origem dos imports, as `future flags`, que viraram padrão, e o `TextEncoder` nos testes, porque o jsdom do Jest 27 não o traz.

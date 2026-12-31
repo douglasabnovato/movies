@@ -48,16 +48,20 @@ O projeto foi originalmente concebido como um desafio técnico da **Promobit**, 
 
 ## ▶️ Como executar
 
-Pré-requisitos: Node.js 22.12 ou superior (a mesma faixa do CI e do `engines` no `package.json`) e uma chave v3 gratuita da TMDB ([criar chave](https://www.themoviedb.org/settings/api)).
+Pré-requisitos: Node.js 22.22.2 ou superior (a faixa do `engines` no `package.json`; o CI usa a versão 22 mais nova) e uma chave v3 gratuita da TMDB ([criar chave](https://www.themoviedb.org/settings/api)).
 
 ```bash
 npm ci
 cp .env.example .env        # o arquivo .env fica na RAIZ do projeto (não em src/)
 # edite .env e preencha REACT_APP_TMDB_KEY
 npm start                   # http://localhost:3000
-npm test -- --watchAll=false
+npm test
 npm run build
 ```
+
+O `npm start` só atende este computador; quem está na mesma rede não o vê. Enquanto ele estiver ligado, evite abrir sites desconhecidos.
+
+O site funciona a partir do Chrome 111, do Edge 111, do Firefox 114 e do Safari 16.4, todos de 2023, o [alvo padrão do Vite 8](https://vite.dev/guide/build.html#browser-compatibility). Num navegador que não consegue abrir o site, aparece um aviso para recarregar a página ou atualizar o navegador.
 
 Sem a chave, a aplicação abre e mostra uma mensagem explicando como configurá-la. Nenhuma chave fica no código-fonte. No GitHub Actions, a chave vem do *secret* `REACT_APP_TMDB_KEY`.
 
@@ -67,7 +71,7 @@ Sem a chave, a aplicação abre e mostra uma mensagem explicando como configurá
 
 **Demonstração:** https://douglasabnovato.github.io/movies/
 
-- GitHub Pages servindo a branch `gh-pages`, gerada pelo workflow `.github/workflows/ci.yml` a cada push na `main` (testes → build → publicação). Em 09/12/2026, o site servia o build de 07/12/2026 (`main.e38bae20.js`, deploy do run 47833238614, PR #124).
+- GitHub Pages servindo a branch `gh-pages`, gerada pelo workflow `.github/workflows/ci.yml` a cada push na `main` (testes → build → publicação).
 - A chave da TMDB entra no build pelo segredo `REACT_APP_TMDB_KEY` do repositório; nunca pelo código.
 - `HashRouter` mantém as rotas funcionando no Pages (endereços como `/#/movie/123`).
 - Passo a passo completo: [docs/DEPLOY.md](docs/DEPLOY.md).
@@ -103,9 +107,6 @@ Principais mudanças deste ciclo: chave só por variável de ambiente, erros tip
 
 | Ação | Como fazer | Issue |
 |---|---|---|
-| Fechar a issue dos alertas | Os alertas estão ligados (23 abertos em 18/11/2026, todos com ADR) | #99 |
-| Fechar a issue do ciclo de 07/11 | PRs #88 e #91 mesclados; o deploy publicou o build de 16/11/2026 | #90 |
-| Fechar a issue da proteção | O ruleset já exige `build-and-test` e `e2e` (conferido em 18/11/2026) | #73 |
 | Medir o uso | Conferir as visitas no painel do GoatCounter (a conta responde desde 25/12) | #58 |
 | Testar com 5 pessoas | Aplicar [`docs/TESTE-USUARIOS.md`](docs/TESTE-USUARIOS.md) | #59 |
 | Conferir a largura de 768 px | Abrir o site em um aparelho real | #57 |
@@ -129,7 +130,7 @@ Para manter o versionamento organizado e seguro, adotamos o seguinte fluxo de tr
 ### Requisitos da Aplicação
 - [x] Usar a API gratuita do [TMDB v3](https://developers.themoviedb.org/3/getting-started/introduction) para criar a listagem dos filmes populares do dia via endpoint `GET /movie/popular`.
 - [x] Exibir uma página de detalhes ao clicar em qualquer filme da listagem usando o endpoint `GET /movie/{movie_id}`.
-- [ ] Seguir a composição visual, cores e fontes definidas no [Layout do Figma](https://www.figma.com/file/rM7WPqhLY9ObnGzSCeWLxB/Teste-Front-End). *(Comparação medida pendente: issue #14.)*
+- [ ] Seguir a composição visual, cores e fontes definidas no [Layout do Figma](https://www.figma.com/file/rM7WPqhLY9ObnGzSCeWLxB/Teste-Front-End). *(Sem comparação medida; a issue #14 foi fechada sem ela.)*
 - [x] Garantir a navegação entre páginas através de um componente funcional de **paginação**.
 
 ### Requisitos Funcionais
@@ -137,7 +138,7 @@ Para manter o versionamento organizado e seguro, adotamos o seguinte fluxo de tr
 - [x] O usuário deve ter acesso à página de detalhes ao selecionar um item da lista.
 - [x] O usuário deve conseguir paginar a lista para descobrir novos títulos.
 - [x] A página com detalhes de um filme deve possuir rota própria (`/movie/:id`).
-- [ ] A página com detalhes de um filme deve estar preparada para indexação (SEO). *(Limitada pelo `HashRouter`: issue #38.)*
+- [ ] A página com detalhes de um filme deve estar preparada para indexação (SEO). *(Limitada pelo `HashRouter`.)*
 - [x] Pesquisa de filmes pelo nome em tempo real com técnica de debounce (delay de 500ms).
 - [x] Sincronização automática dos filtros, paginação e termo de busca nos parâmetros de Query String da URL (`useSearchParams`).
 
@@ -165,7 +166,7 @@ Para manter o versionamento organizado e seguro, adotamos o seguinte fluxo de tr
   - [x] VS Code, Git Bash e GitHub.
   - [x] Google Chrome Developer Tools (Network, Console, Application).
 - **Tecnologias & Integrações:**
-  - [x] React 18, React Router v6 (compatível com `v7` future flags), CSS3 Responsivo, Fetch API / Async-Await.
+  - [x] React 18, React Router 7, CSS3 Responsivo, Fetch API / Async-Await.
 - **Governança & Documentação:**
   - [x] GitHub Wiki, Issues, Project Boards e Pull Requests estruturados.
   - [x] Pipeline de Integração Contínua (CI) via **GitHub Actions** (`Node v22`, `actions@v4`).
@@ -187,7 +188,7 @@ A tela no computador está no começo deste README.
 
 ## 💡 Referências & Links Úteis
 
-- [Documentation — Create React App](https://pt-br.reactjs.org/docs/create-a-new-react-app.html)
+- [Vite](https://vite.dev/guide/), a ferramenta de build, e [Vitest](https://vitest.dev/guide/), a de testes
 - [API Documentation — The Movie Database (TMDB v3)](https://developers.themoviedb.org/3/getting-started/introduction)
 - [Figma Layout oficial do desafio](https://www.figma.com/file/rM7WPqhLY9ObnGzSCeWLxB/Teste-Front-End)
 - [Artigo — Guia de Paginação Customizada em React](https://www.freecodecamp.org/portuguese/news/como-criar-uma-paginacao-personalizada-em-react/)

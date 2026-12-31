@@ -1,4 +1,4 @@
-/* Footer.test.js · atribuição exigida pelos termos da API da TMDB. */
+/* Footer.test.jsx · atribuição exigida pelos termos da API da TMDB. */
 import { render, screen } from "@testing-library/react";
 import Footer from "./index";
 
@@ -11,4 +11,4 @@ describe("Components / Footer", () => {
     ).toBeInTheDocument();
   });
 });
-/* fim de Footer.test.js */
+/* fim de Footer.test.jsx */
