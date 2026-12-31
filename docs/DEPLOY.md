@@ -114,3 +114,4 @@ O caminho 2 muda a fonte do Pages, que é configuração do responsável. Por is
 
 - `curl -s https://douglasabnovato.github.io/movies/ | grep -o '"geradoEm":"[^"]*"'` mostra a data do novo deploy.
 - O agente mede o LCP no ar (#102) e registra no `docs/MVP.md`.
+- O build guarda uma cópia do primeiro pôster da Home em `static/poster-*`. Os [termos da TMDB](https://www.themoviedb.org/api-terms-of-use) limitam a cópia a 6 meses: publique de novo ao menos a cada 6 meses. No log do deploy, a linha `home-snapshot` diz se o pôster foi guardado; se não foi, a imagem vem da TMDB, como antes.

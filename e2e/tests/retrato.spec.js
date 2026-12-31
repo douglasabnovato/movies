@@ -12,7 +12,7 @@ const HORA = 60 * 60 * 1000;
 const filme = (id, title, poster_path) => ({ id, title, original_title: title, poster_path, release_date: "2020-01-02" });
 const RETRATO = { page: 1, total_pages: 3, total_results: 60, results: [filme(10, "Filme do Retrato", "/velho.jpg")] };
 
-async function prepararRetrato(page, { idadeMs, popular }) {
+async function prepararRetrato(page, { idadeMs, popular, posterNoSite }) {
   await mockTmdb(page);
   if (popular !== undefined) {
     await page.route("https://api.themoviedb.org/3/movie/popular**", (route) =>
@@ -20,10 +20,13 @@ async function prepararRetrato(page, { idadeMs, popular }) {
     );
   }
   await page.route("https://image.tmdb.org/**", (route) => route.fulfill({ body: PNG, contentType: "image/png" }));
+  if (posterNoSite) {
+    await page.route(`**/${posterNoSite}`, (route) => route.fulfill({ body: PNG, contentType: "image/png" }));
+  }
   /* Só o documento da Home, no servidor local do teste. */
   await page.route((url) => url.hostname === "127.0.0.1" && url.pathname === "/", async (route) => {
     const resposta = await route.fetch();
-    const html = injetarRetrato(await resposta.text(), RETRATO, new Date(Date.now() - idadeMs).toISOString());
+    const html = injetarRetrato(await resposta.text(), RETRATO, new Date(Date.now() - idadeMs).toISOString(), posterNoSite);
     return route.fulfill({ response: resposta, body: html });
   });
   /* Guarda cada pôster que passou pelo esqueleto, antes de o React trocá-lo. */
@@ -77,3 +80,29 @@ test("com retrato válido, o esqueleto mantém o pôster gravado e a lista não 
   await expect(page.getByText("Filme Novo")).toHaveCount(0);
   expect(chamadas).toEqual([]);
 });
+
+/* Pedidos do primeiro pôster, no site e na TMDB. */
+function anotarPosteres(page) {
+  const pedidos = [];
+  page.on("request", (pedido) => {
+    if (/velho/.test(pedido.url())) pedidos.push(pedido.url());
+  });
+  return pedidos;
+}
+
+for (const [caso, idadeMs] of [
+  ["válido", 1 * HORA],
+  ["vencido e o mesmo filme em primeiro", 72 * HORA],
+]) {
+  test(`com o pôster guardado no site e o retrato ${caso}, a Home não o pede à TMDB`, async ({ page }) => {
+    const pedidos = anotarPosteres(page);
+    await prepararRetrato(page, { idadeMs, popular: RETRATO, posterNoSite: "static/poster-velho.webp" });
+    await page.goto("/");
+    await expect(page.locator("#app-shell")).toHaveCount(0);
+    const cartao = page.locator(".film img").first();
+    await expect(cartao).toHaveAttribute("src", "./static/poster-velho.webp");
+    await expect.poll(() => cartao.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+    expect(pedidos.length).toBeGreaterThan(0);
+    expect(pedidos.filter((url) => url.includes("image.tmdb.org"))).toEqual([]);
+  });
+}

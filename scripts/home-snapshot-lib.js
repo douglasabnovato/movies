@@ -29,16 +29,38 @@ const POSTER_PATH = /^\/[\w.-]+$/;
 /* Logo depois do <meta charset>: o navegador precisa achar a codificação nos primeiros 1024 bytes. */
 const META_CHARSET = /<meta charset="?utf-8"?\s*\/?>/i;
 
-/* Põe no HTML o retrato, o preload do primeiro pôster e o próprio pôster no esqueleto. */
-function injetarRetrato(html, data, geradoEm) {
+/* Endereço do primeiro pôster na TMDB, ou null se não houver um caminho válido. */
+function posterDaTmdb(data) {
+  const caminho = data.results?.[0]?.poster_path || "";
+  return POSTER_PATH.test(caminho) ? POSTER_BASE + caminho : null;
+}
+
+/*
+ * Nome do pôster guardado no site. O nome da TMDB muda quando a imagem muda, então o cache nunca mostra
+ * uma imagem antiga. Só entra um tipo de imagem conhecido; outro devolve null.
+ */
+const EXTENSAO = { "image/webp": ".webp", "image/jpeg": ".jpg", "image/png": ".png" };
+function nomeDoPosterNoSite(caminho, tipo) {
+  const extensao = EXTENSAO[(tipo || "").split(";")[0].trim()];
+  if (!extensao || !POSTER_PATH.test(caminho || "")) return null;
+  return `static/poster-${caminho.slice(1).replace(/\.\w+$/, "")}${extensao}`;
+}
+
+/*
+ * Põe no HTML o retrato, o preload do primeiro pôster e o próprio pôster no esqueleto.
+ * posterNoSite: caminho da cópia guardada no site; sem ele, a imagem vem da TMDB.
+ */
+function injetarRetrato(html, data, geradoEm, posterNoSite = null) {
   const reduzido = reduzirPopulares(data);
   const primeiro = reduzido.results[0];
-  const script = `<script>window.__moviesHomeSnapshot=${jsonSeguro({ geradoEm, data: reduzido })}</script>`;
+  const daTmdb = posterDaTmdb(reduzido);
+  const poster = daTmdb && posterNoSite ? { caminho: primeiro.poster_path, url: `./${posterNoSite}` } : undefined;
+  const script = `<script>window.__moviesHomeSnapshot=${jsonSeguro({ geradoEm, data: reduzido, poster })}</script>`;
   let saida = META_CHARSET.test(html)
     ? html.replace(META_CHARSET, (meta) => meta + script)
     : html.replace("<head>", `<head>${script}`);
-  if (primeiro && POSTER_PATH.test(primeiro.poster_path || "") && saida.includes(SHELL_POSTER)) {
-    const src = POSTER_BASE + primeiro.poster_path;
+  if (daTmdb && saida.includes(SHELL_POSTER)) {
+    const src = poster ? poster.url : daTmdb;
     const preload = `<link rel="preload" as="image" href="${src}" fetchpriority="high">`;
     const img =
       `<div class="film-skeleton" id="shell-first" style="width:100%">` +
@@ -50,5 +72,13 @@ function injetarRetrato(html, data, geradoEm) {
   return saida;
 }
 
-module.exports = { reduzirPopulares, jsonSeguro, injetarRetrato, POSTER_BASE, SHELL_POSTER };
+module.exports = {
+  reduzirPopulares,
+  jsonSeguro,
+  posterDaTmdb,
+  nomeDoPosterNoSite,
+  injetarRetrato,
+  POSTER_BASE,
+  SHELL_POSTER,
+};
 /* fim de home-snapshot-lib.js */
