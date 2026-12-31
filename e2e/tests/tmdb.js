@@ -57,4 +57,4 @@ async function mockTmdb(page) {
   await page.route("https://fonts.*/**", (route) => route.abort());
 }
 
-module.exports = { mockTmdb };
+module.exports = { detail, mockTmdb };

@@ -20,7 +20,7 @@ test("filtra por gênero, abre o detalhe e volta com o filtro", async ({ page })
   ]);
   await expect(page.getByRole("link", { name: "JustWatch" })).toBeVisible();
 
-  await page.getByRole("link", { name: "Voltar para a lista de filmes", exact: true }).click();
+  await page.getByRole("link", { name: "Voltar aos filmes", exact: true }).click();
   await expect(page).toHaveURL(/genres=28/);
   await expect(page.getByText("Filme de Ação")).toBeVisible();
   await expect(page.getByRole("button", { name: "Ação" })).toHaveAttribute("aria-pressed", "true");
@@ -62,7 +62,7 @@ test("conclui o fluxo só com o teclado, com o foco visível", async ({ page }) 
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Detalhe 3" })).toBeVisible();
 
-  const back = page.getByRole("link", { name: "Voltar para a lista de filmes", exact: true });
+  const back = page.getByRole("link", { name: "Voltar aos filmes", exact: true });
   await back.focus();
   expect(await outlineOf(back)).toBe(true);
   await page.keyboard.press("Enter");

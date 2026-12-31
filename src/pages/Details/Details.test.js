@@ -67,7 +67,7 @@ describe("Pages / Details", () => {
     });
     renderAt("/movie/5", { listSearch: "?genres=28,12&page=2" });
     await screen.findByRole("heading", { name: "Filme C" });
-    expect(screen.getByRole("link", { name: "Voltar para a lista de filmes" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Voltar aos filmes" })).toHaveAttribute(
       "href",
       "/?genres=28,12&page=2",
     );
@@ -81,7 +81,7 @@ describe("Pages / Details", () => {
     });
     renderAt("/movie/5");
     await screen.findByRole("heading", { name: "Filme C" });
-    expect(screen.getByRole("link", { name: "Voltar para a lista de filmes" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Voltar aos filmes" })).toHaveAttribute(
       "href",
       "/",
     );
