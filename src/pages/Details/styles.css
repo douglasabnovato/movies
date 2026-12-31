@@ -317,6 +317,14 @@ html {
    ========================================================================== */
 
 @media (max-width: 768px) {
+  /* No celular o botão fica no fim do conteúdo: preso à tela, ele cobria a sinopse e o rodapé */
+  .back-to {
+    height: 44px;
+    margin: 0 auto 24px;
+    position: static;
+    width: 44px;
+  }
+
   .top-details {
     padding-bottom: 24px;
   }

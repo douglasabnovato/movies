@@ -2,7 +2,7 @@
    e o nome acessível de cada card começa pelo texto que aparece (WCAG 2.5.3, Label in Name) */
 const { test, expect } = require("@playwright/test");
 const { AxeBuilder } = require("@axe-core/playwright");
-const { mockTmdb } = require("./tmdb");
+const { detail, mockTmdb } = require("./tmdb");
 
 const MINIMO = 12;
 
@@ -70,6 +70,37 @@ for (const width of [320, 375, 768, 1280]) {
     expect(conteudo).toBe(tela);
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+}
+
+/* O botão de voltar da ficha não pode ficar por cima de texto nem de outro controle, em nenhum ponto da rolagem */
+for (const width of [320, 360, 375, 768]) {
+  test(`em ${width} px o botão de voltar da ficha não cobre texto`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    // Sinopse comprida, como as da TMDB: é ela que passa por baixo do botão durante a rolagem
+    await page.route("https://api.themoviedb.org/3/movie/1?**", (route) => route.fulfill({ json: { ...detail(1), overview: "Uma frase comprida da sinopse. ".repeat(40) } }));
+    await page.goto("/#/movie/1");
+    const botao = page.locator(".back-to");
+    await expect(botao).toBeAttached();
+    await expect(page.locator(".sinopse-text")).toBeVisible();
+    const cobertos = await page.evaluate(async () => {
+      const achados = new Set();
+      const voltar = document.querySelector(".back-to");
+      const alvos = [...document.querySelectorAll("main *, footer *")].filter((el) => !voltar.contains(el) && [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim()));
+      for (let y = 0; y <= document.documentElement.scrollHeight; y += 100) {
+        window.scrollTo(0, y);
+        const b = voltar.getBoundingClientRect();
+        for (const el of alvos) {
+          const faixa = document.createRange();
+          faixa.selectNodeContents(el);
+          if ([...faixa.getClientRects()].some((r) => r.width > 0 && r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom)) achados.add(el.className || el.tagName);
+        }
+      }
+      return [...achados];
+    });
+    expect(cobertos).toEqual([]);
+    const caixa = await botao.boundingBox();
+    expect(Math.min(caixa.width, caixa.height)).toBeGreaterThanOrEqual(44);
   });
 }
 
