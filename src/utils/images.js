@@ -16,9 +16,18 @@ export function posterUrl(path) {
   return path && guardado?.caminho === path ? guardado.url : imageUrl(path, "w342");
 }
 
-/* Troca a imagem quebrada pelo placeholder uma única vez, evitando laço de onError. */
+/*
+ * Imagem quebrada: a cópia guardada no site tenta a TMDB uma vez; o resto, e a segunda falha, vão para o
+ * placeholder, uma única vez, evitando laço de onError.
+ */
 export function handleImageError(event) {
-  event.currentTarget.onerror = null;
-  event.currentTarget.src = PLACEHOLDER;
+  const img = event.currentTarget;
+  const guardado = window.__moviesHomeSnapshot?.poster;
+  if (guardado && img.getAttribute("src") === guardado.url) {
+    img.src = imageUrl(guardado.caminho, "w342");
+    return;
+  }
+  img.onerror = null;
+  img.src = PLACEHOLDER;
 }
 /* fim de images.js */

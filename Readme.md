@@ -80,7 +80,7 @@ Sem a chave, a aplicação abre e mostra uma mensagem explicando como configurá
 
 Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/movies/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
-Medido no site no ar em 25/12/2026, no celular, mediana de 3 (Lighthouse): nota 98, LCP 2,36 s, TBT 3 ms, CLS 0,001 e 60 KB de JavaScript.
+Medido no site no ar em 31/12/2026, com o Lighthouse simulando um celular, 2 rodadas de 5 medidas, com o retrato da Home renovado; medianas: nota de desempenho 100, LCP 1,50 s, TBT 0 ms, CLS 0 e 65 KB de JavaScript.
 
 | Documento | Conteúdo |
 |---|---|
