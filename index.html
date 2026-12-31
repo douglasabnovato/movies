@@ -95,7 +95,12 @@
               var link = document.createElement("link");
               link.rel = "preload";
               link.as = "image";
-              link.href = "https://image.tmdb.org/t/p/w342" + first.poster_path;
+              /* O mesmo filme do retrato: usa a cópia guardada no site. */
+              var saved = snapshot && snapshot.poster;
+              link.href =
+                saved && saved.caminho === first.poster_path
+                  ? saved.url
+                  : "https://image.tmdb.org/t/p/w342" + first.poster_path;
               link.setAttribute("fetchpriority", "high");
               document.head.appendChild(link);
               /* Põe o pôster no esqueleto, sem esperar o React montar a lista. */

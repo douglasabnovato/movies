@@ -10,7 +10,7 @@ import { MovieCardSkeleton } from "../../components/Skeleton";
 import { tmdbService } from "../../services/tmdbApi";
 import { useFetch } from "../../hooks/useFetch";
 import { formatDate } from "../../utils/formatters";
-import { imageUrl, handleImageError } from "../../utils/images";
+import { posterUrl, handleImageError } from "../../utils/images";
 import "../../components/Skeleton/styles.css";
 import "./styles.css";
 
@@ -188,7 +188,7 @@ function Home() {
           >
             <div className="card">
               <img
-                src={imageUrl(movie.poster_path, "w342")}
+                src={posterUrl(movie.poster_path)}
                 alt=""
                 width="176"
                 height="264"

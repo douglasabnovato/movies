@@ -1,7 +1,14 @@
 /* Testes do retrato da Home (node --test) */
 const test = require("node:test");
 const assert = require("node:assert");
-const { reduzirPopulares, injetarRetrato, SHELL_POSTER, POSTER_BASE } = require("./home-snapshot-lib");
+const {
+  reduzirPopulares,
+  injetarRetrato,
+  nomeDoPosterNoSite,
+  posterDaTmdb,
+  SHELL_POSTER,
+  POSTER_BASE,
+} = require("./home-snapshot-lib");
 
 const HTML = `<html><head><title>x</title></head><body>${SHELL_POSTER}<div class="skeleton-title"></div></div></body></html>`;
 const DATA = {
@@ -32,6 +39,32 @@ test("põe o pôster no esqueleto e o preload no head", () => {
   assert.ok(html.includes(`<img src="${POSTER_BASE}/a.jpg"`));
   assert.ok(!html.includes(SHELL_POSTER));
   assert.ok(html.includes('"geradoEm":"2026-11-05T00:00:00.000Z"'));
+});
+
+test("com a cópia no site, o preload e o esqueleto usam a cópia, e o retrato guarda os dois endereços", () => {
+  const html = injetarRetrato(HTML, DATA, "agora", "static/poster-a.webp");
+  assert.ok(html.includes('<link rel="preload" as="image" href="./static/poster-a.webp" fetchpriority="high">'));
+  assert.ok(html.includes('<img src="./static/poster-a.webp"'));
+  assert.ok(html.includes('"poster":{"caminho":"/a.jpg","url":"./static/poster-a.webp"}'));
+  assert.ok(!html.includes(POSTER_BASE));
+});
+
+test("sem a cópia no site, o retrato não cita o pôster guardado", () => {
+  assert.ok(!injetarRetrato(HTML, DATA, "agora").includes('"poster":'));
+});
+
+test("a cópia leva o nome da TMDB e a extensão do tipo recebido", () => {
+  assert.strictEqual(nomeDoPosterNoSite("/aB1.jpg", "image/webp"), "static/poster-aB1.webp");
+  assert.strictEqual(nomeDoPosterNoSite("/aB1.jpg", "image/jpeg; charset=x"), "static/poster-aB1.jpg");
+  assert.strictEqual(nomeDoPosterNoSite("/aB1.jpg", "text/html"), null);
+  assert.strictEqual(nomeDoPosterNoSite("/../fora.jpg", "image/webp"), null);
+  assert.strictEqual(nomeDoPosterNoSite(null, "image/webp"), null);
+});
+
+test("sem pôster válido no primeiro filme, não há o que guardar", () => {
+  assert.strictEqual(posterDaTmdb(DATA), `${POSTER_BASE}/a.jpg`);
+  assert.strictEqual(posterDaTmdb({ results: [] }), null);
+  assert.strictEqual(posterDaTmdb({ results: [{ poster_path: "//outro.site/a.jpg" }] }), null);
 });
 
 test("um título com </script> não fecha a tag antes da hora", () => {
