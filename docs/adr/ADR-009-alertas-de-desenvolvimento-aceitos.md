@@ -1,6 +1,6 @@
 # ADR-009 — Aceitar os alertas de desenvolvimento do Dependabot
 
-- **Situação:** Aceita.
+- **Situação:** Aceita em 16/11/2026, pela regra geral abaixo. Em 27/12/2026, 6 alertas (#4, #5, #9, #13, #14 e #15) ficaram à espera do aceite do responsável; ver a nota no fim.
 - **Data:** 16/11/2026.
 - **Ordem do responsável repassada pelo DG líder em 16/11/2026:** "Regra geral por ADR. alertas que nao atrapalham a producao, pode passar. os que atrapalham, entender, escolher a melhor estrategia para manter a funcionalidade"
 - **Numeração:** continua a série de [`ARQUITETURA.md`](../ARQUITETURA.md), seção 5, e a [ADR-008](ADR-008-react-router-6-risco-aceito.md).
@@ -32,17 +32,17 @@ O site é o resultado do `npm run build`: arquivos estáticos no GitHub Pages. O
 | #16, #24, #25 | `svgo` 1.3.2 | 2 altas, 1 média | `react-scripts` → `@svgr/webpack` 5 → `@svgr/plugin-svgo` | Otimiza SVG no build |
 | #11 | `uuid` 8.3.2 | média | `react-scripts` → `webpack-dev-server` 4 → `sockjs` | Só no `npm start` local |
 | #28 | `webpack-dev-middleware` 5.3.4 | alta | `react-scripts` → `webpack-dev-server` 4 | Só no `npm start` local |
-| #4, #5, #9, #13, #14, #15 | `webpack-dev-server` 4.15.2 | 6 médias | `react-scripts` 5.0.1 | Só no `npm start` local |
+| #4, #5, #9, #13, #14, #15 | `webpack-dev-server` 4.15.2 | 6 médias | `react-scripts` 5.0.1 | Só no `npm start` local. À espera do aceite do responsável desde 27/12/2026 |
 
 ## Decisão
 
-Aceitar os 21 alertas acima. Eles não atrapalham a produção: nenhum vai para o build publicado. Não há dispensa de alerta pela API; os alertas seguem abertos no GitHub, e esta ADR registra o motivo.
+Aceitar os alertas acima, menos os 6 do `webpack-dev-server`, que esperavam o aceite do responsável. Eles não atrapalham a produção: nenhum vai para o build publicado. Não há dispensa de alerta pela API; os alertas seguem abertos no GitHub, e esta ADR registra o motivo.
 
 ## Consequências
 
 - O risco fica no ambiente de quem desenvolve e no CI, não no site. Quem roda `npm start` numa rede aberta expõe o servidor de desenvolvimento; rode em `localhost`.
 - O Dependabot continua mostrando os 21 alertas até a troca do Create React App.
-- O critério 9 do [`MVP.md`](../MVP.md) conta estes alertas como decididos.
+- O critério 9 do [`MVP.md`](../MVP.md) conta estes alertas como decididos, menos os 6 à espera do aceite.
 
 ## Quando revisar
 
@@ -50,3 +50,21 @@ Aceitar os 21 alertas acima. Eles não atrapalham a produção: nenhum vai para 
 - Se surgir correção sem versão maior dentro do `react-scripts` 5.
 - Na migração do Create React App para o Vite, que resolve os 21 de uma vez.
 - Se aparecer alerta novo em pacote de runtime: esse não entra aqui e vai para correção.
+
+## Nota de 27/12/2026
+
+Dos 21 alertas desta ADR, 19 seguiam abertos. O bloco `overrides` do `package.json` corrige 13 deles, sem trocar o `react-scripts`:
+
+| Pacote fixado | Alertas |
+|---|---|
+| `resolve-url-loader` 5.0.0, que usa o `postcss` 8 | #3, #8, #17, #20 e #21 |
+| `@svgr/webpack` 6.5.1, que usa o `svgo` 2.8.4 | #16, #24 e #25 |
+| `serialize-javascript` 7.1.6 | #6, #12 e #51 |
+| `uuid` 11.1.1 | #11 |
+| `@tootallnate/once` 2.0.1 | #10 |
+
+Seguem 6, todos médios e do `webpack-dev-server` 4.15.2: #4, #5, #9, #13, #14 e #15. Esta ADR se apoia na regra geral de 16/11/2026, que não cita os alertas um a um; por isso, eles esperam o aceite do responsável. A correção está na versão 5, que o `react-scripts` 5.0.1 não aceita. Eles só existem no `npm start` local e saem com a troca pelo Vite.
+
+O bloco `overrides` sai junto com o `react-scripts`.
+
+**Depois, no mesmo dia:** a [ADR-010](ADR-010-vite-no-lugar-do-create-react-app.md) troca o `react-scripts` pelo Vite. Quando ela chegar à `main`, os alertas desta ADR saem, e nenhum aceite de risco daqui continua necessário.

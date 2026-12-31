@@ -2,7 +2,7 @@
  * NotFound · página para endereços que não correspondem a nenhuma rota.
  */
 import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import ErrorState from "../../components/ErrorState";
 
 /* Explica o problema e leva de volta à listagem. */

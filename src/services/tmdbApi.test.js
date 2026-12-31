@@ -1,8 +1,6 @@
 /* tmdbApi.test.js · chave, cache e erros tipados da camada de serviço. */
 import { fetchFromTMDB, tmdbService, responseCache } from "./tmdbApi";
 
-const ORIGINAL_KEY = process.env.REACT_APP_TMDB_KEY;
-
 /* Cria uma resposta falsa do fetch. */
 function mockResponse(status, body = {}) {
   return Promise.resolve({
@@ -14,17 +12,17 @@ function mockResponse(status, body = {}) {
 
 describe("Services / tmdbApi", () => {
   beforeEach(() => {
-    process.env.REACT_APP_TMDB_KEY = "chave-de-teste";
+    vi.stubEnv("REACT_APP_TMDB_KEY", "chave-de-teste");
     responseCache.clear();
-    global.fetch = jest.fn();
+    global.fetch = vi.fn();
   });
 
   afterAll(() => {
-    process.env.REACT_APP_TMDB_KEY = ORIGINAL_KEY;
+    vi.unstubAllEnvs();
   });
 
   it("falha com kind=config quando a chave não existe e não chama a rede", async () => {
-    delete process.env.REACT_APP_TMDB_KEY;
+    vi.stubEnv("REACT_APP_TMDB_KEY", undefined);
     await expect(fetchFromTMDB("/movie/popular")).rejects.toMatchObject({ kind: "config" });
     expect(global.fetch).not.toHaveBeenCalled();
   });

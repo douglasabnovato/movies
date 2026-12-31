@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import ReactDOM from "react-dom/client";
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router";
 
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
@@ -19,12 +19,7 @@ esperarPosterDoEsqueleto()
   .then(() =>
     root.render(
       <React.StrictMode>
-        <HashRouter
-          future={{
-            v7_startTransition: true,
-            v7_relativeSplatPath: true,
-          }}
-        >
+        <HashRouter>
           <Medicao />
           <div className="app-container">
             <ErrorBoundary>

@@ -21,14 +21,15 @@ describe("Utils / Medição com GoatCounter", () => {
   });
 
   it("conta a rota e o evento abriu-filme, sem outro dado", () => {
-    const count = jest.fn();
+    const count = vi.fn();
     window.goatcounter = { count };
     registrarRota("/movie/42");
-    expect(count).toHaveBeenCalledWith({ path: "/movie/42" });
+    expect(count).toHaveBeenCalledWith({ path: "/movies/movie/42" });
     expect(count).toHaveBeenCalledWith({ path: "abriu-filme", title: "abriu-filme", event: true });
     count.mockClear();
     registrarRota("/");
     expect(count).toHaveBeenCalledTimes(1);
+    expect(count).toHaveBeenCalledWith({ path: "/movies/" });
     delete window.goatcounter;
   });
 });

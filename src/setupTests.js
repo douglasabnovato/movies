@@ -8,7 +8,7 @@ const originalError = console.error;
 
 /* Filtra apenas o aviso conhecido da biblioteca; os demais erros continuam visíveis. */
 beforeAll(() => {
-  jest.spyOn(console, "error").mockImplementation((message, ...args) => {
+  vi.spyOn(console, "error").mockImplementation((message, ...args) => {
     if (typeof message === "string" && message.includes("ReactDOMTestUtils.act")) return;
     originalError(message, ...args);
   });

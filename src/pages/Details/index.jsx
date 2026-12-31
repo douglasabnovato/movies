@@ -3,7 +3,7 @@
  * Carrega tudo em uma requisição (append_to_response) e trata 404, erro e carregando.
  */
 import React, { useEffect } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router";
 import { tmdbService } from "../../services/tmdbApi";
 import { useFetch } from "../../hooks/useFetch";
 import { DetailsSkeleton } from "../../components/Skeleton";

@@ -1,12 +1,12 @@
-/* NotFound.test.js · endereço desconhecido mostra mensagem e caminho de volta. */
+/* NotFound.test.jsx · endereço desconhecido mostra mensagem e caminho de volta. */
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router";
 import NotFound from "./index";
 
 describe("Pages / NotFound", () => {
   it("explica o erro e oferece o link para a lista", () => {
     render(
-      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter>
         <NotFound />
       </MemoryRouter>
     );
@@ -15,4 +15,4 @@ describe("Pages / NotFound", () => {
     expect(document.title).toBe("Página não encontrada · Movie's");
   });
 });
-/* fim de NotFound.test.js */
+/* fim de NotFound.test.jsx */

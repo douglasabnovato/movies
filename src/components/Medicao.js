@@ -1,6 +1,6 @@
 /* Medicao · conta cada rota no GoatCounter, só no site publicado (decisão D5). */
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { iniciarMedicao, registrarRota } from "../utils/medicao";
 
 function Medicao() {

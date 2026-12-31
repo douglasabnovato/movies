@@ -1,18 +1,18 @@
-/* Home.test.js · estados de sucesso, vazio, erro e retry da listagem. */
+/* Home.test.jsx · estados de sucesso, vazio, erro e retry da listagem. */
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { Link, MemoryRouter, useLocation } from "react-router-dom";
+import { Link, MemoryRouter, useLocation } from "react-router";
 import Home, { parsePage } from "./index";
 import { tmdbService, TmdbError } from "../../services/tmdbApi";
 
-jest.mock("../../services/tmdbApi", () => {
-  const actual = jest.requireActual("../../services/tmdbApi");
+vi.mock("../../services/tmdbApi", async () => {
+  const actual = await vi.importActual("../../services/tmdbApi");
   return {
     ...actual,
     tmdbService: {
-      getGenres: jest.fn(),
-      getPopularMovies: jest.fn(),
-      getDiscoverMovies: jest.fn(),
-      searchMovies: jest.fn(),
+      getGenres: vi.fn(),
+      getPopularMovies: vi.fn(),
+      getDiscoverMovies: vi.fn(),
+      searchMovies: vi.fn(),
     },
   };
 });
@@ -33,10 +33,7 @@ function UrlProbe() {
 /* Renderiza a Home dentro de um roteador em memória. */
 function renderHome(entry = "/") {
   return render(
-    <MemoryRouter
-      initialEntries={[entry]}
-      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-    >
+    <MemoryRouter initialEntries={[entry]}>
       <Home />
       <UrlProbe />
     </MemoryRouter>,
@@ -45,7 +42,7 @@ function renderHome(entry = "/") {
 
 describe("Pages / Home", () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     tmdbService.getGenres.mockResolvedValue({ genres: [{ id: 28, name: "Ação" }] });
   });
 
@@ -215,7 +212,7 @@ describe("Pages / Home", () => {
           : { results: [{ id: 4, title: "Filme D" }], total_pages: 3 },
       ),
     );
-    window.scrollTo = jest.fn();
+    window.scrollTo = vi.fn();
     renderHome("/?page=400");
     expect(await screen.findByRole("status")).toHaveTextContent("Esta página não existe");
     expect(screen.queryByRole("navigation", { name: "Paginação" })).not.toBeInTheDocument();
@@ -224,4 +221,4 @@ describe("Pages / Home", () => {
     expect(screen.getByTestId("url")).toBeEmptyDOMElement();
   });
 });
-/* fim de Home.test.js */
+/* fim de Home.test.jsx */
