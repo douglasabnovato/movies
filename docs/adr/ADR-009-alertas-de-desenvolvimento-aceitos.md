@@ -1,6 +1,6 @@
 # ADR-009 — Aceitar os alertas de desenvolvimento do Dependabot
 
-- **Situação:** Aceita em 16/11/2026, pela regra geral abaixo. Em 27/12/2026, 6 alertas (#4, #5, #9, #13, #14 e #15) ficaram à espera do aceite do responsável; ver a nota no fim.
+- **Situação:** resolvida. O Vite chegou à `main` em 31/12/2026, no [PR #141](https://github.com/douglasabnovato/movies/pull/141), e todos os alertas desta ADR fecharam, inclusive os 6 que esperavam o aceite do responsável (#4, #5, #9, #13, #14 e #15). O texto abaixo, aceito em 16/11/2026, fica como registro.
 - **Data:** 16/11/2026.
 - **Ordem do responsável repassada pelo DG líder em 16/11/2026:** "Regra geral por ADR. alertas que nao atrapalham a producao, pode passar. os que atrapalham, entender, escolher a melhor estrategia para manter a funcionalidade"
 - **Numeração:** continua a série de [`ARQUITETURA.md`](../ARQUITETURA.md), seção 5, e a [ADR-008](ADR-008-react-router-6-risco-aceito.md).

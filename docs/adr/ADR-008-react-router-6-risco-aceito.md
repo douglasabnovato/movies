@@ -1,6 +1,6 @@
 # ADR-008 — Manter o react-router 6 até a migração para a 7
 
-- **Situação:** substituída em 27/12/2026 pela subida para o `react-router` 7.18.5 (#100). O texto abaixo fica como registro; ver a nota no fim.
+- **Situação:** resolvida. A subida para o `react-router` 7.18.5 (#100) chegou à `main` em 31/12/2026, no [PR #141](https://github.com/douglasabnovato/movies/pull/141), e os alertas fecharam. O texto abaixo fica como registro; ver a nota no fim.
 - **Aceite do responsável:** em 16/11/2026, ele aceitou o risco com as palavras "aceito o risco.", no chat da sessão DG líder. A migração para o react-router 7 segue na #100, no próximo ciclo.
 - **Numeração:** continua a série ADR-001 a ADR-007 de [`ARQUITETURA.md`](../ARQUITETURA.md), seção 5.
 

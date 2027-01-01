@@ -19,7 +19,7 @@ As notas abaixo são julgamento técnico a partir do código, dos testes e do CI
 | Cobertura | 88,5% de instruções, 83,2% de ramos, 80,6% de funções |
 | ESLint (`react-app`) | Sem avisos, mas não roda no CI |
 | CI do PR #45 | Verde, em 44 s |
-| `npm audit --omit=dev` | 48 alertas (2 críticos, 21 altos), quase todos herdados do `react-scripts` |
+| `npm audit --omit=dev` | 48 alertas (2 críticos, 21 altos), quase todos herdados do `react-scripts`. É de antes da troca pelo Vite: em 01/01/2027 há 0 alertas do Dependabot abertos |
 | Dependências sem uso | `classnames`, `sass` e `web-vitals` (nenhuma importação em `src/`); `gh-pages` duplica o deploy do workflow |
 
 ## 3. Arquitetura
@@ -80,7 +80,7 @@ flowchart LR
 | Segurança | 4 | Chave exposta, com risco aceito; workflow com permissão ampla |
 | Testes | 7 | Boa cobertura de unidade; sem E2E e sem limite mínimo no CI |
 | Pipeline | 5 | Rápido e automático; verificação e publicação misturadas |
-| Dependências | 3 | CRA sem manutenção e 48 alertas |
+| Dependências | 3 | CRA sem manutenção e 48 alertas, antes da troca pelo Vite (hoje resolvido) |
 | Manutenibilidade | 6 | Código pequeno e legível; sem tipos e com CSS global |
 | Documentação | 7 | Boa e detalhada; ainda descrevia a arquitetura como "alvo" |
 
