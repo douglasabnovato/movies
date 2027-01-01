@@ -80,7 +80,7 @@ flowchart LR
 | Segurança | 4 | Chave exposta, com risco aceito; workflow com permissão ampla |
 | Testes | 7 | Boa cobertura de unidade; sem E2E e sem limite mínimo no CI |
 | Pipeline | 5 | Rápido e automático; verificação e publicação misturadas |
-| Dependências | 3 | CRA sem manutenção e 48 alertas |
+| Dependências | 3 | CRA sem manutenção e 48 alertas, antes da troca pelo Vite (hoje resolvido) |
 | Manutenibilidade | 6 | Código pequeno e legível; sem tipos e com CSS global |
 | Documentação | 7 | Boa e detalhada; ainda descrevia a arquitetura como "alvo" |
 
