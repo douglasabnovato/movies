@@ -109,6 +109,8 @@ function Details() {
   }
 
   const { movie, cast, crew, trailerKey, recommendations, watchProviders } = data;
+  /* A TMDB manda nota 0 para quem ainda não tem votos: sem olhar os votos, parecia nota ruim (#150) */
+  const hasVotes = movie.vote_count > 0;
   const ratingPercentage = Math.round((movie.vote_average || 0) * 10);
 
   return (
@@ -140,21 +142,25 @@ function Details() {
             </div>
 
             <div className="info-evaluation">
-              <div className="evaluation-loading">
-                <div
-                  className="circular-progress"
-                  role="img"
-                  aria-label={`Avaliação dos usuários: ${ratingPercentage}%`}
-                  style={{
-                    background: `conic-gradient(#14ff00 ${ratingPercentage * 3.6}deg, rgba(255, 255, 255, 0.1) 0deg)`,
-                  }}
-                >
-                  <span className="progress-value" aria-hidden="true">
-                    {ratingPercentage}%
-                  </span>
+              {hasVotes && (
+                <div className="evaluation-loading">
+                  <div
+                    className="circular-progress"
+                    role="img"
+                    aria-label={`Avaliação dos usuários: ${ratingPercentage}%`}
+                    style={{
+                      background: `conic-gradient(#14ff00 ${ratingPercentage * 3.6}deg, rgba(255, 255, 255, 0.1) 0deg)`,
+                    }}
+                  >
+                    <span className="progress-value" aria-hidden="true">
+                      {ratingPercentage}%
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <p className="evaluation-evaluation">Avaliação dos usuários</p>
+              )}
+              <p className="evaluation-evaluation">
+                {hasVotes ? "Avaliação dos usuários" : "Ainda sem avaliações"}
+              </p>
             </div>
 
             <div className="info-sinopse">

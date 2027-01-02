@@ -85,6 +85,7 @@ Entidade `Movie` consumida (subconjunto normalizado da TMDB):
 | `poster_path` | string \| null | Pôster ou placeholder |
 | `release_date` | `AAAA-MM-DD` | Formatado sem conversão de fuso |
 | `vote_average` | number 0–10 | Percentual no gráfico circular |
+| `vote_count` | number | Sem votos, a página diz "Ainda sem avaliações" no lugar do gráfico |
 | `runtime`, `genres`, `overview` | — | Somente no detalhe |
 
 ## 4. Contratos consumidos (TMDB v3)
