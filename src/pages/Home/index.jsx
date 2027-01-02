@@ -84,6 +84,8 @@ function Home() {
   const genreBox = useRef(null);
   const chegando = useRef(true);
   const filmeDeOrigem = useRef(null);
+  const lista = useRef(null);
+  const focoNaLista = useRef(false);
   useTrocaDePagina();
   const jaCarregou = useRef(false);
   const [aviso, setAviso] = useState({ vez: 0, texto: "" });
@@ -98,10 +100,10 @@ function Home() {
     document.title = "Movie's · Descubra filmes";
   }, []);
 
-  /* Grava o estado na URL, que por sua vez atualiza a tela. */
-  const updateUrl = (state) => {
+  /* Grava o estado na URL, que por sua vez atualiza a tela. Cada troca cria histórico, para o Voltar do navegador desfazer (#144) */
+  const updateUrl = (state, { replace = false } = {}) => {
     lastWrittenSearch.current = state.search;
-    setSearchParams(buildUrlParams(state), { replace: true });
+    setSearchParams(buildUrlParams(state), { replace });
   };
 
   /* Normaliza endereços com valores inválidos, como page=-1. */
@@ -123,7 +125,12 @@ function Home() {
   useEffect(() => {
     const search = searchQuery.trim() === "" ? "" : searchQuery;
     if (search === debouncedQuery) return undefined;
-    const handler = setTimeout(() => updateUrl({ search, genres: [], page: 1 }), DEBOUNCE_MS);
+    /* Continuar a digitar a mesma busca troca a entrada, para não criar uma por letra */
+    const replace = search !== "" && debouncedQuery !== "";
+    const handler = setTimeout(
+      () => updateUrl({ search, genres: [], page: 1 }, { replace }),
+      DEBOUNCE_MS,
+    );
     return () => clearTimeout(handler);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchQuery, debouncedQuery]);
@@ -165,6 +172,12 @@ function Home() {
     if (jaCarregou.current) setAviso(({ vez }) => ({ vez: vez + 1, texto }));
     jaCarregou.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, data]);
+
+  /* Com Voltar ou Avançar, a lista muda inteira, e o foco que estava num filme se perde: vai ao primeiro da lista nova (#144) */
+  useEffect(() => {
+    if (loading || !focoNaLista.current || !focoPerdido()) return;
+    lista.current.querySelector("a, button")?.focus();
   }, [loading, data]);
 
   /* Liga ou desliga um gênero e limpa a busca (RN01). */
@@ -326,7 +339,15 @@ function Home() {
         <span key={aviso.vez}>{aviso.texto}</span>
       </p>
 
-      <section className="films" aria-label="Lista de filmes" aria-busy={moviesRequest.loading}>
+      {/* Quem tira o foco do filme por conta própria dispara o onBlur; quando é a lista que sai da tela, não */}
+      <section
+        className="films"
+        aria-label="Lista de filmes"
+        aria-busy={moviesRequest.loading}
+        ref={lista}
+        onFocus={() => (focoNaLista.current = true)}
+        onBlur={() => (focoNaLista.current = false)}
+      >
         {renderFilms()}
       </section>
 
