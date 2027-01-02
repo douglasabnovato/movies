@@ -58,6 +58,13 @@ function loadMovies(query, genres, page, options) {
   return tmdbService.getPopularMovies(page, options);
 }
 
+/* "1.234 filmes encontrados. Página 2 de 62." */
+export function textoDoTotal(total, pagina, paginas) {
+  const filmes =
+    total === 1 ? "1 filme encontrado" : `${total.toLocaleString("pt-BR")} filmes encontrados`;
+  return `${filmes}. Página ${pagina} de ${paginas}.`;
+}
+
 /* Página inicial. */
 function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -78,6 +85,8 @@ function Home() {
   const chegando = useRef(true);
   const filmeDeOrigem = useRef(null);
   useTrocaDePagina();
+  const jaCarregou = useRef(false);
+  const [aviso, setAviso] = useState({ vez: 0, texto: "" });
 
   const genresRequest = useFetch((options) => tmdbService.getGenres(options), []);
   const moviesRequest = useFetch(
@@ -143,6 +152,20 @@ function Home() {
 
   const movies = moviesRequest.data?.results || [];
   const totalPages = Math.min(moviesRequest.data?.total_pages || 1, MAX_PAGES);
+
+  /* Diz ao leitor de tela o que a busca, o gênero ou a página trouxe (#148). A primeira carga fica em silêncio; lista vazia e erro têm o aviso
+     deles na tela. O número faz o aviso ser lido de novo mesmo com o texto igual. Os dados entram nas dependências: com a página guardada, num
+     aparelho lento, o "carregando" pode nem chegar à tela */
+  const { loading, data } = moviesRequest;
+  useEffect(() => {
+    if (loading) return;
+    const filmes = data?.results?.length || 0;
+    const texto =
+      filmes > 0 ? textoDoTotal(data.total_results ?? filmes, currentPage, totalPages) : "";
+    if (jaCarregou.current) setAviso(({ vez }) => ({ vez: vez + 1, texto }));
+    jaCarregou.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, data]);
 
   /* Liga ou desliga um gênero e limpa a busca (RN01). */
   const handleGenreClick = (genreId) => {
@@ -296,6 +319,10 @@ function Home() {
           </div>
         </section>
       </header>
+
+      <p className="sr-only" role="status">
+        <span key={aviso.vez}>{aviso.texto}</span>
+      </p>
 
       <section className="films" aria-label="Lista de filmes" aria-busy={moviesRequest.loading}>
         {renderFilms()}

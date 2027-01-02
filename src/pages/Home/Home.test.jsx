@@ -1,7 +1,7 @@
 /* Home.test.jsx · estados de sucesso, vazio, erro e retry da listagem. */
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { Link, MemoryRouter, useLocation } from "react-router";
-import Home, { parsePage } from "./index";
+import Home, { parsePage, textoDoTotal } from "./index";
 import { tmdbService, TmdbError } from "../../services/tmdbApi";
 
 vi.mock("../../services/tmdbApi", async () => {
@@ -41,9 +41,29 @@ function renderHome(entry = "/") {
 }
 
 describe("Pages / Home", () => {
+  it("diz o total no singular e no plural, com o milhar separado", () => {
+    expect(textoDoTotal(1, 1, 1)).toBe("1 filme encontrado. Página 1 de 1.");
+    expect(textoDoTotal(1234, 2, 62)).toBe("1.234 filmes encontrados. Página 2 de 62.");
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     tmdbService.getGenres.mockResolvedValue({ genres: [{ id: 28, name: "Ação" }] });
+  });
+
+  it("anuncia o total também quando a resposta guardada chega antes de o carregando aparecer", async () => {
+    /* Responde na mesma hora: o React junta o "carregando" e o "pronto" numa passada só, como num celular lento */
+    const pagina = { results: [{ id: 1, title: "Filme A" }], total_pages: 5, total_results: 90 };
+    tmdbService.getPopularMovies.mockImplementation(() => ({
+      then: (pronto) => {
+        pronto({ ...pagina });
+        return { catch: () => {} };
+      },
+    }));
+    renderHome();
+    expect(await screen.findByText("Filme A")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("ir para a página 3"));
+    expect(screen.getByText("90 filmes encontrados. Página 3 de 5.")).toBeInTheDocument();
   });
 
   it("lista os filmes com a data no formato brasileiro, sem erro de fuso", async () => {
@@ -85,7 +105,7 @@ describe("Pages / Home", () => {
   it("mostra o estado vazio", async () => {
     tmdbService.getPopularMovies.mockResolvedValue({ results: [], total_pages: 0 });
     renderHome();
-    expect(await screen.findByRole("status")).toHaveTextContent("Nenhum filme encontrado");
+    expect(await screen.findByText(/^Nenhum filme encontrado/)).toHaveAttribute("role", "status");
   });
 
   it("mostra erro de rede com Tentar novamente e recupera", async () => {
@@ -214,7 +234,8 @@ describe("Pages / Home", () => {
     );
     window.scrollTo = vi.fn();
     renderHome("/?page=400");
-    expect(await screen.findByRole("status")).toHaveTextContent("Esta página não existe");
+    const aviso = await screen.findByText(/^Esta página não existe/);
+    expect(aviso.parentElement).toHaveAttribute("role", "status");
     expect(screen.queryByRole("navigation", { name: "Paginação" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Voltar para a primeira página" }));
     expect(await screen.findByText("Filme D")).toBeInTheDocument();

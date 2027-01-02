@@ -36,7 +36,7 @@ function detail(id) {
 
 function respond(url) {
   const path = url.pathname.replace("/3", "");
-  const page = (results) => ({ results, total_pages: 3, page: Number(url.searchParams.get("page") || 1) });
+  const page = (results) => ({ results, total_pages: 3, total_results: 1234, page: Number(url.searchParams.get("page") || 1) });
   if (path === "/genre/movie/list") return { genres: GENRES };
   if (path === "/movie/popular") return page(POPULAR);
   if (path === "/discover/movie") return page(ACTION);
