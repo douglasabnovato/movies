@@ -184,7 +184,9 @@ function Home() {
   /* Troca de página e volta ao topo. */
   const handlePageChange = (newPage) => {
     updateUrl({ search: debouncedQuery, genres: selectedGenres, page: newPage });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    /* Com "reduzir movimento" ligado, a rolagem é direta (#149) */
+    const semAnimacao = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: semAnimacao ? "auto" : "smooth" });
   };
 
   /* Decide o conteúdo da grade conforme o estado da requisição. */

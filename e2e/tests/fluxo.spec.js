@@ -95,6 +95,26 @@ test("respeita a preferência por menos movimento", async ({ page }) => {
   expect(animation).toBe("none");
 });
 
+for (const [preferencia, rolagem] of [["reduce", "direta"], ["no-preference", "suave"]]) {
+  test(`ao trocar de página com ${preferencia}, a rolagem é ${rolagem} (#149)`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: preferencia });
+    await page.setViewportSize({ width: 375, height: 500 });
+    await page.goto("/");
+    const proxima = page.getByRole("button", { name: "Próxima página" });
+    await proxima.scrollIntoViewIfNeeded();
+    /* Mede a altura logo depois do clique: a direta já chegou ao topo, e a suave ainda está no caminho */
+    const [antes, logoDepois] = await proxima.evaluate((botao) => {
+      const inicio = window.scrollY;
+      botao.click();
+      return [inicio, window.scrollY];
+    });
+    expect(antes).toBeGreaterThan(100);
+    if (rolagem === "direta") expect(logoDepois).toBe(0);
+    else expect(logoDepois).toBeGreaterThan(0);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+}
+
 test("o GoatCounter não carrega nos testes nem em localhost", async ({ page }) => {
   const pedidos = [];
   page.on("request", (r) => pedidos.push(r.url()));
