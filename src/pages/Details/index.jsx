@@ -2,7 +2,7 @@
  * Details · página do filme com ficha, avaliação, onde assistir, elenco, trailer e recomendações.
  * Carrega tudo em uma requisição (append_to_response) e trata 404, erro e carregando.
  */
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { tmdbService } from "../../services/tmdbApi";
 import { useFetch } from "../../hooks/useFetch";
@@ -11,6 +11,7 @@ import ErrorState from "../../components/ErrorState";
 import WatchProviders, { mapWatchProviders } from "../../components/WatchProviders";
 import { formatDate, formatRuntime } from "../../utils/formatters";
 import { imageUrl, handleImageError } from "../../utils/images";
+import { focoPerdido, useTrocaDePagina } from "../../utils/voltaDaFicha";
 import "../../components/Skeleton/styles.css";
 import "../../components/ErrorState/styles.css";
 import "./styles.css";
@@ -62,6 +63,13 @@ function Details() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
+
+  /* Com a ficha na tela, o foco vai ao título, e o leitor de tela o anuncia (#147) */
+  const titulo = useRef(null);
+  const jaTrocou = useTrocaDePagina();
+  useEffect(() => {
+    if (!loading && jaTrocou() && focoPerdido()) titulo.current?.focus({ preventScroll: true });
+  }, [loading, jaTrocou]);
 
   useEffect(() => {
     document.title = data?.movie?.title ? `${data.movie.title} · Movie's` : "Movie's";
@@ -121,7 +129,9 @@ function Details() {
 
           <div className="film-infos">
             <div className="info-title">
-              <h1 className="title-name">{movie.title}</h1>
+              <h1 className="title-name" ref={titulo} tabIndex={-1}>
+                {movie.title}
+              </h1>
               <p className="title-head">
                 {formatDate(movie.release_date)} (BR) •{" "}
                 {movie.genres?.map((genre) => genre.name).join(", ")} •{" "}

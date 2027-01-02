@@ -11,6 +11,12 @@ import { tmdbService } from "../../services/tmdbApi";
 import { useFetch } from "../../hooks/useFetch";
 import { formatDate } from "../../utils/formatters";
 import { posterUrl, handleImageError } from "../../utils/images";
+import {
+  focoPerdido,
+  guardarOrigem,
+  origemNaLista,
+  useTrocaDePagina,
+} from "../../utils/voltaDaFicha";
 import "../../components/Skeleton/styles.css";
 import "./styles.css";
 
@@ -69,6 +75,9 @@ function Home() {
   const [searchQuery, setSearchQuery] = useState(debouncedQuery);
   const lastWrittenSearch = useRef(debouncedQuery);
   const genreBox = useRef(null);
+  const chegando = useRef(true);
+  const filmeDeOrigem = useRef(null);
+  useTrocaDePagina();
 
   const genresRequest = useFetch((options) => tmdbService.getGenres(options), []);
   const moviesRequest = useFetch(
@@ -118,8 +127,19 @@ function Home() {
     const selected = box?.querySelector('[aria-pressed="true"]');
     if (!selected) return;
     const start = selected.offsetLeft - box.offsetLeft;
-    if (start + selected.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = start - 16;
+    if (start + selected.offsetWidth > box.scrollLeft + box.clientWidth)
+      box.scrollLeft = start - 16;
   }, [genres.length]);
+
+  /* De volta da ficha, o foco e a rolagem ficam no filme de onde a pessoa saiu (#147). Só na chegada: depois, a lista muda sem mexer neles */
+  const origem = origemNaLista(canonicalParams);
+  useEffect(() => {
+    if (moviesRequest.loading || !chegando.current) return;
+    chegando.current = false;
+    if (!filmeDeOrigem.current || !focoPerdido()) return;
+    window.scrollTo(0, origem.rolagem);
+    filmeDeOrigem.current.focus({ preventScroll: true });
+  }, [moviesRequest.loading, origem]);
 
   const movies = moviesRequest.data?.results || [];
   const totalPages = Math.min(moviesRequest.data?.total_pages || 1, MAX_PAGES);
@@ -183,7 +203,9 @@ function Home() {
       return (
         <article key={movie.id} className="film">
           <Link
+            ref={movie.id === origem?.filme ? filmeDeOrigem : undefined}
             to={`/movie/${movie.id}`}
+            onClick={() => guardarOrigem(movie.id, canonicalParams)}
             state={{ listSearch: searchParams.toString() ? `?${searchParams}` : "" }}
           >
             <div className="card">
