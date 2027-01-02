@@ -19,6 +19,7 @@ function detail(id) {
     ...movie(id, `Detalhe ${id}`),
     overview: "Sinopse simulada.",
     vote_average: 7.5,
+    vote_count: 12,
     runtime: 120,
     genres: GENRES.slice(0, 1),
     credits: { cast: [], crew: [] },

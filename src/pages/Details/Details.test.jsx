@@ -47,6 +47,7 @@ describe("Pages / Details", () => {
       id: 5,
       title: "Filme C",
       vote_average: 7.5,
+      vote_count: 12,
       release_date: "2020-01-02",
     });
     renderAt("/movie/5");
@@ -54,6 +55,21 @@ describe("Pages / Details", () => {
     expect(screen.getByRole("img", { name: "Avaliação dos usuários: 75%" })).toBeInTheDocument();
     /* O título muda em um efeito, que pode rodar depois de o texto aparecer. */
     await waitFor(() => expect(document.title).toBe("Filme C · Movie's"));
+  });
+
+  it("sem votos, diz que ainda não há avaliações, sem porcentagem", async () => {
+    tmdbService.getMovieFull.mockResolvedValue({ id: 5, title: "Filme C", vote_average: 0, vote_count: 0 });
+    renderAt("/movie/5");
+    expect(await screen.findByText("Ainda sem avaliações")).toBeInTheDocument();
+    expect(screen.queryByText(/%/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /Avaliação/ })).not.toBeInTheDocument();
+  });
+
+  it("com votos, mostra a porcentagem também quando a nota é 0%", async () => {
+    tmdbService.getMovieFull.mockResolvedValue({ id: 5, title: "Filme C", vote_average: 0, vote_count: 3 });
+    renderAt("/movie/5");
+    expect(await screen.findByRole("img", { name: "Avaliação dos usuários: 0%" })).toBeInTheDocument();
+    expect(screen.queryByText("Ainda sem avaliações")).not.toBeInTheDocument();
   });
 
   it("volta para a listagem mantendo os filtros de origem", async () => {
